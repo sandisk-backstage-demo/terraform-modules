@@ -22,7 +22,7 @@ test_golden_path_ec2_noncompliant_denied if {
 	gp_denies(data.samples.ec2_noncompliant) == {
 		"module.ec2.aws_instance.this: AMI \"ami-0fffffffffffffff0\" is not a golden AMI. Allowed: ami-0123456789abcdef0",
 		"module.ec2.aws_instance.this: associate_public_ip_address must not be true. Allowed: false",
-		"module.ec2.aws_instance.this: instance type \"t3.2xlarge\" is not approved. Allowed: t3.medium, t3.large",
+		"module.ec2.aws_instance.this: instance type \"t3.2xlarge\" is not approved. Allowed: t3a.medium, t3a.large",
 	}
 }
 

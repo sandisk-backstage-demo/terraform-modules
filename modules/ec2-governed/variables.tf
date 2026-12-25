@@ -21,10 +21,10 @@ variable "environment" {
 variable "instance_type" {
   description = "EC2 instance type. Only approved sizes are allowed (policy enforces the same list)."
   type        = string
-  default     = "t3.medium"
+  default     = "t3a.medium"
 
   validation {
-    condition     = contains(["t3.medium", "t3.large"], var.instance_type)
-    error_message = "instance_type must be one of the approved sizes: t3.medium, t3.large."
+    condition     = contains(["t3a.medium", "t3a.large"], var.instance_type)
+    error_message = "instance_type must be one of the approved sizes: t3a.medium, t3a.large."
   }
 }

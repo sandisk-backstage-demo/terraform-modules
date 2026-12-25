@@ -15,7 +15,7 @@
             "monthlyCost": "31.97",
             "costComponents": [
               {
-                "name": "Instance usage (Linux/UNIX, on-demand, t3.medium)",
+                "name": "Instance usage (Linux/UNIX, on-demand, t3a.medium)",
                 "monthlyCost": "30.37"
               },
               {
