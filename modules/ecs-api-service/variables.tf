@@ -45,3 +45,14 @@ variable "container_port" {
     error_message = "container_port must be between 1024 and 65535 (the container runs as a non-root user)."
   }
 }
+
+variable "desired_count" {
+  description = "Number of running tasks. 1 keeps the demo minimal; use 2 to spread across both AZs."
+  type        = number
+  default     = 1
+
+  validation {
+    condition     = var.desired_count >= 1 && var.desired_count <= 2
+    error_message = "desired_count must be 1 or 2."
+  }
+}

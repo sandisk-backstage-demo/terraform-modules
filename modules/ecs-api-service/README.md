@@ -42,7 +42,7 @@ Tags come from the request's provider `default_tags` (owner, business_unit, depa
 | Security groups | ALB: 443 and 80 from the VPC CIDR. Service: `container_port` from the ALB SG. DB: 5432 from the service SG |
 | Database | PostgreSQL 17 (newest major listed for `db.t4g` in the AWS instance-class support table; 18 exists on RDS but is not listed for `db.t4g` yet), `db_name = app`, `username = appadmin`, managed master password, encrypted gp3 20 GB, private, 1-day backups, no final snapshot |
 | IAM (`/sbd/`) | Execution role: `AmazonECSTaskExecutionRolePolicy` + `secretsmanager:GetSecretValue` on the DB secret only. Task role: no permissions |
-| ECS | Cluster `<name>-<env>` with Container Insights. Fargate task `<name>-<env>`, image `<ecr>:latest`. Service `<name>`, 2 tasks, private subnets, no public IP |
+| ECS | Cluster `<name>-<env>` with Container Insights. Fargate task `<name>-<env>`, image `<ecr>:latest`. Service `<name>`, `desired_count` tasks (default 1, max 2), private subnets, no public IP |
 | ALB | Internal `<name>-<env>`. 80 redirects to 443 (`HTTP_301`). 443 uses `ELBSecurityPolicy-TLS13-1-2-2021-06` and the wildcard cert. Target group `ip`, health check `/health`, deregistration delay 30 s |
 | DNS | `<name>.demo.sandisk.internal` alias to the ALB |
 
@@ -54,7 +54,7 @@ RDS for PostgreSQL 15 and later forces SSL, so the app must connect with `sslmod
 
 ## First apply
 
-The ECR repository starts empty, so the 2 tasks fail to pull `:latest` until the app's `build.yml` runs. `apply.yml` starts that build after apply. The first push to the app repo skips the build with a notice because the ECR repository does not exist yet.
+The ECR repository starts empty, so the tasks fail to pull `:latest` until the app's `build.yml` runs. `apply.yml` starts that build after apply. The first push to the app repo skips the build with a notice because the ECR repository does not exist yet.
 
 ## Adding the next golden path
 

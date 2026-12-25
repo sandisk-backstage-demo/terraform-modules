@@ -159,7 +159,7 @@ resource "aws_db_subnet_group" "this" {
 resource "aws_db_instance" "this" {
   identifier     = local.full_name
   engine         = "postgres"
-  engine_version = "18" # PostgreSQL 18.7 is orderable for db.t4g.micro in us-east-1 (checked 2026-12-25)
+  engine_version = "18" # PostgreSQL 18.x is orderable for db.t4g.micro in us-east-1
   instance_class = var.db_instance_class
 
   db_name                     = "app"
@@ -291,7 +291,7 @@ resource "aws_ecs_service" "this" {
   name                              = var.name
   cluster                           = aws_ecs_cluster.this.id
   task_definition                   = aws_ecs_task_definition.this.arn
-  desired_count                     = 2
+  desired_count                     = var.desired_count
   launch_type                       = "FARGATE"
   health_check_grace_period_seconds = 60
 
