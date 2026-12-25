@@ -1,0 +1,42 @@
+{
+  "version": "0.2",
+  "currency": "USD",
+  "projects": [
+    {
+      "name": "requests/ec2/build-agent-01",
+      "metadata": {
+        "path": "requests/ec2/build-agent-01",
+        "type": "terraform_plan_json"
+      },
+      "breakdown": {
+        "resources": [
+          {
+            "name": "module.ec2.aws_instance.this",
+            "monthlyCost": "31.97",
+            "costComponents": [
+              {
+                "name": "Instance usage (Linux/UNIX, on-demand, t3.medium)",
+                "monthlyCost": "30.37"
+              },
+              {
+                "name": "root_block_device: Storage (general purpose SSD, gp3)",
+                "monthlyCost": "1.60"
+              }
+            ]
+          }
+        ],
+        "totalHourlyCost": "0.0438",
+        "totalMonthlyCost": "31.97"
+      }
+    }
+  ],
+  "totalHourlyCost": "0.0438",
+  "totalMonthlyCost": "31.97",
+  "pastTotalMonthlyCost": "0",
+  "diffTotalMonthlyCost": "31.97",
+  "timeGenerated": "2026-01-15T10:00:00Z",
+  "summary": {
+    "totalDetectedResources": 1,
+    "totalSupportedResources": 1
+  }
+}

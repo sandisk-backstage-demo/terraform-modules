@@ -1,0 +1,1951 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.14.3",
+  "planned_values": {
+    "outputs": {
+      "service_url": {
+        "sensitive": false
+      },
+      "ecr_repository_url": {
+        "sensitive": false
+      },
+      "cluster_name": {
+        "sensitive": false
+      },
+      "service_name": {
+        "sensitive": false
+      },
+      "alb_dns_name": {
+        "sensitive": false
+      },
+      "db_endpoint": {
+        "sensitive": false
+      },
+      "db_secret_arn": {
+        "sensitive": false
+      }
+    },
+    "root_module": {
+      "child_modules": [
+        {
+          "address": "module.app",
+          "resources": [
+            {
+              "address": "module.app.aws_ecr_repository.this",
+              "mode": "managed",
+              "type": "aws_ecr_repository",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "payment-api",
+                "image_tag_mutability": "MUTABLE",
+                "force_delete": true,
+                "image_scanning_configuration": [
+                  {
+                    "scan_on_push": true
+                  }
+                ],
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_cloudwatch_log_group.this",
+              "mode": "managed",
+              "type": "aws_cloudwatch_log_group",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "/sbd/ecs/payment-api",
+                "retention_in_days": 7,
+                "skip_destroy": false,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_security_group.alb",
+              "mode": "managed",
+              "type": "aws_security_group",
+              "name": "alb",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "payment-api-dev-alb",
+                "description": "ALB for payment-api-dev: HTTPS and HTTP from the VPC",
+                "vpc_id": "vpc-0abc1234def567890",
+                "revoke_rules_on_delete": false,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_security_group.service",
+              "mode": "managed",
+              "type": "aws_security_group",
+              "name": "service",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "payment-api-dev-svc",
+                "description": "ECS tasks for payment-api-dev: container port from the ALB",
+                "vpc_id": "vpc-0abc1234def567890",
+                "revoke_rules_on_delete": false,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_security_group.db",
+              "mode": "managed",
+              "type": "aws_security_group",
+              "name": "db",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "payment-api-dev-db",
+                "description": "RDS for payment-api-dev: PostgreSQL from the service tasks",
+                "vpc_id": "vpc-0abc1234def567890",
+                "revoke_rules_on_delete": false,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_vpc_security_group_ingress_rule.alb_https",
+              "mode": "managed",
+              "type": "aws_vpc_security_group_ingress_rule",
+              "name": "alb_https",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "description": "HTTPS from the VPC",
+                "ip_protocol": "tcp",
+                "from_port": 443,
+                "to_port": 443,
+                "cidr_ipv4": "0.0.0.0/0",
+                "referenced_security_group_id": null,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_vpc_security_group_ingress_rule.alb_http",
+              "mode": "managed",
+              "type": "aws_vpc_security_group_ingress_rule",
+              "name": "alb_http",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "description": "HTTP from the VPC (redirected to HTTPS)",
+                "ip_protocol": "tcp",
+                "from_port": 80,
+                "to_port": 80,
+                "cidr_ipv4": "10.20.0.0/16",
+                "referenced_security_group_id": null,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_vpc_security_group_egress_rule.alb_to_service",
+              "mode": "managed",
+              "type": "aws_vpc_security_group_egress_rule",
+              "name": "alb_to_service",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "description": "To the service tasks",
+                "ip_protocol": "tcp",
+                "from_port": 8000,
+                "to_port": 8000,
+                "cidr_ipv4": null,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_vpc_security_group_ingress_rule.service_from_alb",
+              "mode": "managed",
+              "type": "aws_vpc_security_group_ingress_rule",
+              "name": "service_from_alb",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "description": "Container port from the ALB",
+                "ip_protocol": "tcp",
+                "from_port": 8000,
+                "to_port": 8000,
+                "cidr_ipv4": null,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_vpc_security_group_egress_rule.service_all",
+              "mode": "managed",
+              "type": "aws_vpc_security_group_egress_rule",
+              "name": "service_all",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "description": "All outbound (ECR, Secrets Manager, CloudWatch Logs, database)",
+                "ip_protocol": "-1",
+                "cidr_ipv4": "0.0.0.0/0",
+                "from_port": null,
+                "to_port": null,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_vpc_security_group_ingress_rule.db_from_service",
+              "mode": "managed",
+              "type": "aws_vpc_security_group_ingress_rule",
+              "name": "db_from_service",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "description": "PostgreSQL from the service tasks",
+                "ip_protocol": "tcp",
+                "from_port": 5432,
+                "to_port": 5432,
+                "cidr_ipv4": null,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_db_subnet_group.this",
+              "mode": "managed",
+              "type": "aws_db_subnet_group",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "payment-api-dev",
+                "subnet_ids": [
+                  "subnet-0aaa1111bbbb2222c",
+                  "subnet-0ddd3333eeee4444f"
+                ],
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_db_instance.this",
+              "mode": "managed",
+              "type": "aws_db_instance",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "identifier": "payment-api-dev",
+                "engine": "postgres",
+                "engine_version": "18",
+                "instance_class": "db.r6g.large",
+                "db_name": "app",
+                "username": "appadmin",
+                "manage_master_user_password": true,
+                "allocated_storage": 20,
+                "storage_type": "gp3",
+                "storage_encrypted": false,
+                "publicly_accessible": true,
+                "db_subnet_group_name": "payment-api-dev",
+                "auto_minor_version_upgrade": true,
+                "backup_retention_period": 1,
+                "skip_final_snapshot": true,
+                "deletion_protection": false,
+                "apply_immediately": true,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_iam_role.execution",
+              "mode": "managed",
+              "type": "aws_iam_role",
+              "name": "execution",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "payment-api-dev-exec",
+                "path": "/sbd/",
+                "assume_role_policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ecs-tasks.amazonaws.com\"}}]}",
+                "max_session_duration": 3600,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_iam_role_policy_attachment.execution_managed",
+              "mode": "managed",
+              "type": "aws_iam_role_policy_attachment",
+              "name": "execution_managed",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "role": "payment-api-dev-exec",
+                "policy_arn": "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+                "region": "us-east-1"
+              },
+              "sensitive_values": {}
+            },
+            {
+              "address": "module.app.aws_iam_role_policy.execution_db_secret",
+              "mode": "managed",
+              "type": "aws_iam_role_policy",
+              "name": "execution_db_secret",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "read-db-secret",
+                "region": "us-east-1"
+              },
+              "sensitive_values": {}
+            },
+            {
+              "address": "module.app.aws_iam_role.task",
+              "mode": "managed",
+              "type": "aws_iam_role",
+              "name": "task",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "payment-api-dev-task",
+                "path": "/sbd/",
+                "assume_role_policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ecs-tasks.amazonaws.com\"}}]}",
+                "max_session_duration": 3600,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_ecs_cluster.this",
+              "mode": "managed",
+              "type": "aws_ecs_cluster",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "payment-api-dev",
+                "setting": [
+                  {
+                    "name": "containerInsights",
+                    "value": "enabled"
+                  }
+                ],
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_ecs_task_definition.this",
+              "mode": "managed",
+              "type": "aws_ecs_task_definition",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "family": "payment-api-dev",
+                "requires_compatibilities": [
+                  "FARGATE"
+                ],
+                "network_mode": "awsvpc",
+                "cpu": "1024",
+                "memory": "2048",
+                "runtime_platform": [
+                  {
+                    "operating_system_family": "LINUX",
+                    "cpu_architecture": "X86_64"
+                  }
+                ],
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_ecs_service.this",
+              "mode": "managed",
+              "type": "aws_ecs_service",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "payment-api",
+                "desired_count": 2,
+                "launch_type": "FARGATE",
+                "health_check_grace_period_seconds": 60,
+                "network_configuration": [
+                  {
+                    "subnets": [
+                      "subnet-0aaa1111bbbb2222c",
+                      "subnet-0ddd3333eeee4444f"
+                    ],
+                    "assign_public_ip": false
+                  }
+                ],
+                "load_balancer": [
+                  {
+                    "container_name": "payment-api",
+                    "container_port": 8000
+                  }
+                ],
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_lb.this",
+              "mode": "managed",
+              "type": "aws_lb",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "payment-api-dev",
+                "internal": false,
+                "load_balancer_type": "application",
+                "subnets": [
+                  "subnet-0aaa1111bbbb2222c",
+                  "subnet-0ddd3333eeee4444f"
+                ],
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_lb_target_group.this",
+              "mode": "managed",
+              "type": "aws_lb_target_group",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "payment-api-dev",
+                "target_type": "ip",
+                "port": 8000,
+                "protocol": "HTTP",
+                "vpc_id": "vpc-0abc1234def567890",
+                "deregistration_delay": "30",
+                "health_check": [
+                  {
+                    "path": "/health",
+                    "matcher": "200",
+                    "interval": 15,
+                    "healthy_threshold": 2,
+                    "unhealthy_threshold": 3
+                  }
+                ],
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_lb_listener.http",
+              "mode": "managed",
+              "type": "aws_lb_listener",
+              "name": "http",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "port": 80,
+                "protocol": "HTTP",
+                "default_action": [
+                  {
+                    "type": "redirect",
+                    "redirect": [
+                      {
+                        "port": "443",
+                        "protocol": "HTTPS",
+                        "status_code": "HTTP_301"
+                      }
+                    ]
+                  }
+                ],
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_lb_listener.https",
+              "mode": "managed",
+              "type": "aws_lb_listener",
+              "name": "https",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "port": 443,
+                "protocol": "HTTPS",
+                "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+                "certificate_arn": "arn:aws:acm:us-east-1:704019167181:certificate/00000000-0000-0000-0000-000000000000",
+                "default_action": [
+                  {
+                    "type": "forward"
+                  }
+                ],
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.app.aws_route53_record.this",
+              "mode": "managed",
+              "type": "aws_route53_record",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "zone_id": "Z0123456789ABCDEFGHIJ",
+                "name": "payment-api.demo.sandisk.internal",
+                "type": "A",
+                "alias": [
+                  {
+                    "evaluate_target_health": true
+                  }
+                ],
+                "region": "us-east-1"
+              },
+              "sensitive_values": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "module.app.aws_ecr_repository.this",
+      "mode": "managed",
+      "type": "aws_ecr_repository",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "payment-api",
+          "image_tag_mutability": "MUTABLE",
+          "force_delete": true,
+          "image_scanning_configuration": [
+            {
+              "scan_on_push": true
+            }
+          ],
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "registry_id": true,
+          "repository_url": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_cloudwatch_log_group.this",
+      "mode": "managed",
+      "type": "aws_cloudwatch_log_group",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "/sbd/ecs/payment-api",
+          "retention_in_days": 7,
+          "skip_destroy": false,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_security_group.alb",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "alb",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "payment-api-dev-alb",
+          "description": "ALB for payment-api-dev: HTTPS and HTTP from the VPC",
+          "vpc_id": "vpc-0abc1234def567890",
+          "revoke_rules_on_delete": false,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "ingress": true,
+          "egress": true,
+          "owner_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_security_group.service",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "service",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "payment-api-dev-svc",
+          "description": "ECS tasks for payment-api-dev: container port from the ALB",
+          "vpc_id": "vpc-0abc1234def567890",
+          "revoke_rules_on_delete": false,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "ingress": true,
+          "egress": true,
+          "owner_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_security_group.db",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "db",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "payment-api-dev-db",
+          "description": "RDS for payment-api-dev: PostgreSQL from the service tasks",
+          "vpc_id": "vpc-0abc1234def567890",
+          "revoke_rules_on_delete": false,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "ingress": true,
+          "egress": true,
+          "owner_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_vpc_security_group_ingress_rule.alb_https",
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "alb_https",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "HTTPS from the VPC",
+          "ip_protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "cidr_ipv4": "0.0.0.0/0",
+          "referenced_security_group_id": null,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "security_group_id": true,
+          "security_group_rule_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_vpc_security_group_ingress_rule.alb_http",
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "alb_http",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "HTTP from the VPC (redirected to HTTPS)",
+          "ip_protocol": "tcp",
+          "from_port": 80,
+          "to_port": 80,
+          "cidr_ipv4": "10.20.0.0/16",
+          "referenced_security_group_id": null,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "security_group_id": true,
+          "security_group_rule_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_vpc_security_group_egress_rule.alb_to_service",
+      "mode": "managed",
+      "type": "aws_vpc_security_group_egress_rule",
+      "name": "alb_to_service",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "To the service tasks",
+          "ip_protocol": "tcp",
+          "from_port": 8000,
+          "to_port": 8000,
+          "cidr_ipv4": null,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "security_group_id": true,
+          "security_group_rule_id": true,
+          "referenced_security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_vpc_security_group_ingress_rule.service_from_alb",
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "service_from_alb",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "Container port from the ALB",
+          "ip_protocol": "tcp",
+          "from_port": 8000,
+          "to_port": 8000,
+          "cidr_ipv4": null,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "security_group_id": true,
+          "security_group_rule_id": true,
+          "referenced_security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_vpc_security_group_egress_rule.service_all",
+      "mode": "managed",
+      "type": "aws_vpc_security_group_egress_rule",
+      "name": "service_all",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "All outbound (ECR, Secrets Manager, CloudWatch Logs, database)",
+          "ip_protocol": "-1",
+          "cidr_ipv4": "0.0.0.0/0",
+          "from_port": null,
+          "to_port": null,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "security_group_id": true,
+          "security_group_rule_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_vpc_security_group_ingress_rule.db_from_service",
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "db_from_service",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "PostgreSQL from the service tasks",
+          "ip_protocol": "tcp",
+          "from_port": 5432,
+          "to_port": 5432,
+          "cidr_ipv4": null,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "security_group_id": true,
+          "security_group_rule_id": true,
+          "referenced_security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_db_subnet_group.this",
+      "mode": "managed",
+      "type": "aws_db_subnet_group",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "payment-api-dev",
+          "subnet_ids": [
+            "subnet-0aaa1111bbbb2222c",
+            "subnet-0ddd3333eeee4444f"
+          ],
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_db_instance.this",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "identifier": "payment-api-dev",
+          "engine": "postgres",
+          "engine_version": "18",
+          "instance_class": "db.r6g.large",
+          "db_name": "app",
+          "username": "appadmin",
+          "manage_master_user_password": true,
+          "allocated_storage": 20,
+          "storage_type": "gp3",
+          "storage_encrypted": false,
+          "publicly_accessible": true,
+          "db_subnet_group_name": "payment-api-dev",
+          "auto_minor_version_upgrade": true,
+          "backup_retention_period": 1,
+          "skip_final_snapshot": true,
+          "deletion_protection": false,
+          "apply_immediately": true,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "address": true,
+          "endpoint": true,
+          "master_user_secret": true,
+          "vpc_security_group_ids": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_iam_role.execution",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "execution",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "payment-api-dev-exec",
+          "path": "/sbd/",
+          "assume_role_policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ecs-tasks.amazonaws.com\"}}]}",
+          "max_session_duration": 3600,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "unique_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_iam_role_policy_attachment.execution_managed",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "execution_managed",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "role": "payment-api-dev-exec",
+          "policy_arn": "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_iam_role_policy.execution_db_secret",
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "execution_db_secret",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "read-db-secret",
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "role": true,
+          "policy": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_iam_role.task",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "task",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "payment-api-dev-task",
+          "path": "/sbd/",
+          "assume_role_policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ecs-tasks.amazonaws.com\"}}]}",
+          "max_session_duration": 3600,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "unique_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_ecs_cluster.this",
+      "mode": "managed",
+      "type": "aws_ecs_cluster",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "payment-api-dev",
+          "setting": [
+            {
+              "name": "containerInsights",
+              "value": "enabled"
+            }
+          ],
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_ecs_task_definition.this",
+      "mode": "managed",
+      "type": "aws_ecs_task_definition",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "family": "payment-api-dev",
+          "requires_compatibilities": [
+            "FARGATE"
+          ],
+          "network_mode": "awsvpc",
+          "cpu": "1024",
+          "memory": "2048",
+          "runtime_platform": [
+            {
+              "operating_system_family": "LINUX",
+              "cpu_architecture": "X86_64"
+            }
+          ],
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "revision": true,
+          "container_definitions": true,
+          "execution_role_arn": true,
+          "task_role_arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_ecs_service.this",
+      "mode": "managed",
+      "type": "aws_ecs_service",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "payment-api",
+          "desired_count": 2,
+          "launch_type": "FARGATE",
+          "health_check_grace_period_seconds": 60,
+          "network_configuration": [
+            {
+              "subnets": [
+                "subnet-0aaa1111bbbb2222c",
+                "subnet-0ddd3333eeee4444f"
+              ],
+              "assign_public_ip": false
+            }
+          ],
+          "load_balancer": [
+            {
+              "container_name": "payment-api",
+              "container_port": 8000
+            }
+          ],
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "cluster": true,
+          "task_definition": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_lb.this",
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "payment-api-dev",
+          "internal": false,
+          "load_balancer_type": "application",
+          "subnets": [
+            "subnet-0aaa1111bbbb2222c",
+            "subnet-0ddd3333eeee4444f"
+          ],
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "dns_name": true,
+          "zone_id": true,
+          "security_groups": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_lb_target_group.this",
+      "mode": "managed",
+      "type": "aws_lb_target_group",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "payment-api-dev",
+          "target_type": "ip",
+          "port": 8000,
+          "protocol": "HTTP",
+          "vpc_id": "vpc-0abc1234def567890",
+          "deregistration_delay": "30",
+          "health_check": [
+            {
+              "path": "/health",
+              "matcher": "200",
+              "interval": 15,
+              "healthy_threshold": 2,
+              "unhealthy_threshold": 3
+            }
+          ],
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_lb_listener.http",
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "http",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "port": 80,
+          "protocol": "HTTP",
+          "default_action": [
+            {
+              "type": "redirect",
+              "redirect": [
+                {
+                  "port": "443",
+                  "protocol": "HTTPS",
+                  "status_code": "HTTP_301"
+                }
+              ]
+            }
+          ],
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "load_balancer_arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_lb_listener.https",
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "https",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "port": 443,
+          "protocol": "HTTPS",
+          "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+          "certificate_arn": "arn:aws:acm:us-east-1:704019167181:certificate/00000000-0000-0000-0000-000000000000",
+          "default_action": [
+            {
+              "type": "forward"
+            }
+          ],
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "payment-api",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "load_balancer_arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.app"
+    },
+    {
+      "address": "module.app.aws_route53_record.this",
+      "mode": "managed",
+      "type": "aws_route53_record",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "zone_id": "Z0123456789ABCDEFGHIJ",
+          "name": "payment-api.demo.sandisk.internal",
+          "type": "A",
+          "alias": [
+            {
+              "evaluate_target_health": true
+            }
+          ],
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "fqdn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.app"
+    }
+  ],
+  "output_changes": {
+    "service_url": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    },
+    "ecr_repository_url": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    },
+    "cluster_name": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    },
+    "service_name": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    },
+    "alb_dns_name": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    },
+    "db_endpoint": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    },
+    "db_secret_arn": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "~> 6.75.0",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-1"
+          },
+          "default_tags": [
+            {
+              "tags": {
+                "constant_value": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "payment-api",
+                  "environment": "dev"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "root_module": {
+      "module_calls": {
+        "app": {
+          "source": "git::https://github.com/sandisk-backstage-demo/terraform-modules.git//modules/ecs-api-service?ref=v0.1.0",
+          "expressions": {
+            "name": {
+              "constant_value": "payment-api"
+            },
+            "environment": {
+              "constant_value": "dev"
+            },
+            "size": {
+              "constant_value": "medium"
+            },
+            "db_instance_class": {
+              "constant_value": "db.r6g.large"
+            }
+          },
+          "module": {}
+        }
+      }
+    }
+  },
+  "relevant_attributes": [],
+  "timestamp": "2026-01-15T10:00:00Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

@@ -1,0 +1,14 @@
+# Local agent working files
+.agents/
+# Terraform caches, state and plan output from local `terraform init/validate/plan`
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfplan
+plan.json
+crash.log
+crash.*.log
+# Keep the hand-made policy fixtures (golden-path samples) in git.
+!policy/golden-paths/samples/*/plan.json

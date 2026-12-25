@@ -1,0 +1,2679 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.14.3",
+  "planned_values": {
+    "outputs": {
+      "cluster_name": {
+        "sensitive": false
+      },
+      "cluster_endpoint": {
+        "sensitive": false
+      },
+      "cluster_certificate_authority_data": {
+        "sensitive": false
+      }
+    },
+    "root_module": {
+      "child_modules": [
+        {
+          "address": "module.eks",
+          "child_modules": [
+            {
+              "address": "module.eks.module.eks",
+              "resources": [
+                {
+                  "address": "module.eks.module.eks.aws_eks_cluster.this[0]",
+                  "mode": "managed",
+                  "type": "aws_eks_cluster",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": 0,
+                  "schema_version": 0,
+                  "values": {
+                    "name": "sandisk-demo-eks",
+                    "version": "1.37",
+                    "bootstrap_self_managed_addons": false,
+                    "enabled_cluster_log_types": [
+                      "api",
+                      "audit",
+                      "authenticator"
+                    ],
+                    "access_config": [
+                      {
+                        "authentication_mode": "API",
+                        "bootstrap_cluster_creator_admin_permissions": false
+                      }
+                    ],
+                    "vpc_config": [
+                      {
+                        "endpoint_private_access": true,
+                        "endpoint_public_access": true,
+                        "public_access_cidrs": [
+                          "54.84.86.123/32",
+                          "42.106.16.190/32"
+                        ],
+                        "subnet_ids": [
+                          "subnet-0aaa1111bbbb2222c",
+                          "subnet-0ddd3333eeee4444f"
+                        ]
+                      }
+                    ],
+                    "kubernetes_network_config": [
+                      {
+                        "ip_family": "ipv4"
+                      }
+                    ],
+                    "region": "us-east-1",
+                    "tags": null,
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_cloudwatch_log_group.this[0]",
+                  "mode": "managed",
+                  "type": "aws_cloudwatch_log_group",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": 0,
+                  "schema_version": 0,
+                  "values": {
+                    "name": "/aws/eks/sandisk-demo-eks/cluster",
+                    "retention_in_days": 90,
+                    "skip_destroy": false,
+                    "region": "us-east-1",
+                    "tags": {
+                      "Name": "/aws/eks/sandisk-demo-eks/cluster"
+                    },
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev",
+                      "Name": "/aws/eks/sandisk-demo-eks/cluster"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group.cluster[0]",
+                  "mode": "managed",
+                  "type": "aws_security_group",
+                  "name": "cluster",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": 0,
+                  "schema_version": 0,
+                  "values": {
+                    "name_prefix": "sandisk-demo-eks-cluster-",
+                    "description": "EKS cluster security group",
+                    "vpc_id": "vpc-0abc1234def567890",
+                    "region": "us-east-1",
+                    "tags": {
+                      "Name": "sandisk-demo-eks-cluster"
+                    },
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev",
+                      "Name": "sandisk-demo-eks-cluster"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.cluster[\"ingress_nodes_443\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "cluster",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "ingress_nodes_443",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "ingress",
+                    "protocol": "tcp",
+                    "from_port": 443,
+                    "to_port": 443,
+                    "description": "Node groups to cluster API",
+                    "cidr_blocks": null,
+                    "self": null,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group.node[0]",
+                  "mode": "managed",
+                  "type": "aws_security_group",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": 0,
+                  "schema_version": 0,
+                  "values": {
+                    "name_prefix": "sandisk-demo-eks-node-",
+                    "description": "EKS node shared security group",
+                    "vpc_id": "vpc-0abc1234def567890",
+                    "region": "us-east-1",
+                    "tags": {
+                      "Name": "sandisk-demo-eks-node",
+                      "kubernetes.io/cluster/sandisk-demo-eks": "owned"
+                    },
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev",
+                      "Name": "sandisk-demo-eks-node",
+                      "kubernetes.io/cluster/sandisk-demo-eks": "owned"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_443\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "ingress_cluster_443",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "ingress",
+                    "protocol": "tcp",
+                    "from_port": 443,
+                    "to_port": 443,
+                    "description": "Cluster API to node groups",
+                    "cidr_blocks": null,
+                    "self": null,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_kubelet\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "ingress_cluster_kubelet",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "ingress",
+                    "protocol": "tcp",
+                    "from_port": 10250,
+                    "to_port": 10250,
+                    "description": "Cluster API to node kubelets",
+                    "cidr_blocks": null,
+                    "self": null,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_self_coredns_tcp\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "ingress_self_coredns_tcp",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "ingress",
+                    "protocol": "tcp",
+                    "from_port": 53,
+                    "to_port": 53,
+                    "description": "Node to node CoreDNS",
+                    "cidr_blocks": null,
+                    "self": true,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_self_coredns_udp\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "ingress_self_coredns_udp",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "ingress",
+                    "protocol": "udp",
+                    "from_port": 53,
+                    "to_port": 53,
+                    "description": "Node to node CoreDNS UDP",
+                    "cidr_blocks": null,
+                    "self": true,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_nodes_ephemeral\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "ingress_nodes_ephemeral",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "ingress",
+                    "protocol": "tcp",
+                    "from_port": 1025,
+                    "to_port": 65535,
+                    "description": "Node to node ingress on ephemeral ports",
+                    "cidr_blocks": null,
+                    "self": true,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_4443_webhook\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "ingress_cluster_4443_webhook",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "ingress",
+                    "protocol": "tcp",
+                    "from_port": 4443,
+                    "to_port": 4443,
+                    "description": "Cluster API to node 4443/tcp webhook",
+                    "cidr_blocks": null,
+                    "self": null,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_10251_webhook\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "ingress_cluster_10251_webhook",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "ingress",
+                    "protocol": "tcp",
+                    "from_port": 10251,
+                    "to_port": 10251,
+                    "description": "Cluster API to node 10251/tcp webhook",
+                    "cidr_blocks": null,
+                    "self": null,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_6443_webhook\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "ingress_cluster_6443_webhook",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "ingress",
+                    "protocol": "tcp",
+                    "from_port": 6443,
+                    "to_port": 6443,
+                    "description": "Cluster API to node 6443/tcp webhook",
+                    "cidr_blocks": null,
+                    "self": null,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_8443_webhook\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "ingress_cluster_8443_webhook",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "ingress",
+                    "protocol": "tcp",
+                    "from_port": 8443,
+                    "to_port": 8443,
+                    "description": "Cluster API to node 8443/tcp webhook",
+                    "cidr_blocks": null,
+                    "self": null,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_9443_webhook\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "ingress_cluster_9443_webhook",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "ingress",
+                    "protocol": "tcp",
+                    "from_port": 9443,
+                    "to_port": 9443,
+                    "description": "Cluster API to node 9443/tcp webhook",
+                    "cidr_blocks": null,
+                    "self": null,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_security_group_rule.node[\"egress_all\"]",
+                  "mode": "managed",
+                  "type": "aws_security_group_rule",
+                  "name": "node",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "egress_all",
+                  "schema_version": 0,
+                  "values": {
+                    "type": "egress",
+                    "protocol": "-1",
+                    "from_port": 0,
+                    "to_port": 0,
+                    "description": "Allow all egress",
+                    "cidr_blocks": [
+                      "0.0.0.0/0"
+                    ],
+                    "self": null,
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_iam_role.this[0]",
+                  "mode": "managed",
+                  "type": "aws_iam_role",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": 0,
+                  "schema_version": 0,
+                  "values": {
+                    "name_prefix": "sandisk-demo-eks-cluster-",
+                    "path": "/sbd/",
+                    "max_session_duration": 3600,
+                    "region": "us-east-1",
+                    "tags": null,
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_iam_role_policy_attachment.this[\"AmazonEKSClusterPolicy\"]",
+                  "mode": "managed",
+                  "type": "aws_iam_role_policy_attachment",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "AmazonEKSClusterPolicy",
+                  "schema_version": 0,
+                  "values": {
+                    "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_iam_policy.cluster_encryption[0]",
+                  "mode": "managed",
+                  "type": "aws_iam_policy",
+                  "name": "cluster_encryption",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": 0,
+                  "schema_version": 0,
+                  "values": {
+                    "name_prefix": "sandisk-demo-eks-cluster-ClusterEncryption",
+                    "path": "/sbd/",
+                    "description": "Cluster encryption policy to allow cluster role to utilize CMK provided",
+                    "region": "us-east-1",
+                    "tags": null,
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_iam_role_policy_attachment.cluster_encryption[0]",
+                  "mode": "managed",
+                  "type": "aws_iam_role_policy_attachment",
+                  "name": "cluster_encryption",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": 0,
+                  "schema_version": 0,
+                  "values": {
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_iam_openid_connect_provider.oidc_provider[0]",
+                  "mode": "managed",
+                  "type": "aws_iam_openid_connect_provider",
+                  "name": "oidc_provider",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": 0,
+                  "schema_version": 0,
+                  "values": {
+                    "client_id_list": [
+                      "sts.amazonaws.com"
+                    ],
+                    "region": "us-east-1",
+                    "tags": {
+                      "Name": "sandisk-demo-eks-eks-irsa"
+                    },
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev",
+                      "Name": "sandisk-demo-eks-eks-irsa"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_eks_access_entry.this[\"admin\"]",
+                  "mode": "managed",
+                  "type": "aws_eks_access_entry",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "admin",
+                  "schema_version": 0,
+                  "values": {
+                    "cluster_name": "sandisk-demo-eks",
+                    "principal_arn": "arn:aws:iam::704019167181:role/sbd-eks-admin",
+                    "type": "STANDARD",
+                    "region": "us-east-1",
+                    "tags": null,
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_eks_access_entry.this[\"backstage\"]",
+                  "mode": "managed",
+                  "type": "aws_eks_access_entry",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "backstage",
+                  "schema_version": 0,
+                  "values": {
+                    "cluster_name": "sandisk-demo-eks",
+                    "principal_arn": "arn:aws:iam::704019167181:role/sbd-backstage-eks-read",
+                    "type": "STANDARD",
+                    "region": "us-east-1",
+                    "tags": null,
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_eks_access_entry.this[\"cluster_creator\"]",
+                  "mode": "managed",
+                  "type": "aws_eks_access_entry",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "cluster_creator",
+                  "schema_version": 0,
+                  "values": {
+                    "cluster_name": "sandisk-demo-eks",
+                    "principal_arn": "arn:aws:iam::704019167181:role/sbd-gha-apply",
+                    "type": "STANDARD",
+                    "region": "us-east-1",
+                    "tags": null,
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_eks_access_policy_association.this[\"admin_admin\"]",
+                  "mode": "managed",
+                  "type": "aws_eks_access_policy_association",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "admin_admin",
+                  "schema_version": 0,
+                  "values": {
+                    "cluster_name": "sandisk-demo-eks",
+                    "principal_arn": "arn:aws:iam::704019167181:role/sbd-eks-admin",
+                    "policy_arn": "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy",
+                    "access_scope": [
+                      {
+                        "type": "cluster",
+                        "namespaces": null
+                      }
+                    ],
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_eks_access_policy_association.this[\"backstage_view\"]",
+                  "mode": "managed",
+                  "type": "aws_eks_access_policy_association",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "backstage_view",
+                  "schema_version": 0,
+                  "values": {
+                    "cluster_name": "sandisk-demo-eks",
+                    "principal_arn": "arn:aws:iam::704019167181:role/sbd-backstage-eks-read",
+                    "policy_arn": "arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy",
+                    "access_scope": [
+                      {
+                        "type": "cluster",
+                        "namespaces": null
+                      }
+                    ],
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_eks_access_policy_association.this[\"cluster_creator_admin\"]",
+                  "mode": "managed",
+                  "type": "aws_eks_access_policy_association",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "cluster_creator_admin",
+                  "schema_version": 0,
+                  "values": {
+                    "cluster_name": "sandisk-demo-eks",
+                    "principal_arn": "arn:aws:iam::704019167181:role/sbd-gha-apply",
+                    "policy_arn": "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy",
+                    "access_scope": [
+                      {
+                        "type": "cluster",
+                        "namespaces": null
+                      }
+                    ],
+                    "region": "us-east-1"
+                  },
+                  "sensitive_values": {}
+                },
+                {
+                  "address": "module.eks.module.eks.aws_eks_addon.before_compute[\"vpc-cni\"]",
+                  "mode": "managed",
+                  "type": "aws_eks_addon",
+                  "name": "before_compute",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "vpc-cni",
+                  "schema_version": 0,
+                  "values": {
+                    "cluster_name": "sandisk-demo-eks",
+                    "addon_name": "vpc-cni",
+                    "preserve": true,
+                    "region": "us-east-1",
+                    "tags": null,
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_eks_addon.before_compute[\"eks-pod-identity-agent\"]",
+                  "mode": "managed",
+                  "type": "aws_eks_addon",
+                  "name": "before_compute",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "eks-pod-identity-agent",
+                  "schema_version": 0,
+                  "values": {
+                    "cluster_name": "sandisk-demo-eks",
+                    "addon_name": "eks-pod-identity-agent",
+                    "preserve": true,
+                    "region": "us-east-1",
+                    "tags": null,
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_eks_addon.this[\"coredns\"]",
+                  "mode": "managed",
+                  "type": "aws_eks_addon",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "coredns",
+                  "schema_version": 0,
+                  "values": {
+                    "cluster_name": "sandisk-demo-eks",
+                    "addon_name": "coredns",
+                    "preserve": true,
+                    "region": "us-east-1",
+                    "tags": null,
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.aws_eks_addon.this[\"kube-proxy\"]",
+                  "mode": "managed",
+                  "type": "aws_eks_addon",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/aws",
+                  "index": "kube-proxy",
+                  "schema_version": 0,
+                  "values": {
+                    "cluster_name": "sandisk-demo-eks",
+                    "addon_name": "kube-proxy",
+                    "preserve": true,
+                    "region": "us-east-1",
+                    "tags": null,
+                    "tags_all": {
+                      "owner": "amitvaja-prama",
+                      "business_unit": "Corporate-IT",
+                      "department_name": "Platform-Engineering",
+                      "department_number": "1002",
+                      "application": "platform-demo",
+                      "environment": "dev"
+                    }
+                  },
+                  "sensitive_values": {
+                    "tags": {},
+                    "tags_all": {}
+                  }
+                },
+                {
+                  "address": "module.eks.module.eks.time_sleep.this[0]",
+                  "mode": "managed",
+                  "type": "time_sleep",
+                  "name": "this",
+                  "provider_name": "registry.terraform.io/hashicorp/time",
+                  "index": 0,
+                  "schema_version": 0,
+                  "values": {
+                    "create_duration": "30s",
+                    "triggers": null
+                  },
+                  "sensitive_values": {}
+                }
+              ],
+              "child_modules": [
+                {
+                  "address": "module.eks.module.eks.module.kms",
+                  "resources": [
+                    {
+                      "address": "module.eks.module.eks.module.kms.aws_kms_key.this[0]",
+                      "mode": "managed",
+                      "type": "aws_kms_key",
+                      "name": "this",
+                      "provider_name": "registry.terraform.io/hashicorp/aws",
+                      "index": 0,
+                      "schema_version": 0,
+                      "values": {
+                        "description": "sandisk-demo-eks cluster encryption key",
+                        "enable_key_rotation": true,
+                        "is_enabled": true,
+                        "key_usage": "ENCRYPT_DECRYPT",
+                        "deletion_window_in_days": null,
+                        "region": "us-east-1",
+                        "tags": null,
+                        "tags_all": {
+                          "owner": "amitvaja-prama",
+                          "business_unit": "Corporate-IT",
+                          "department_name": "Platform-Engineering",
+                          "department_number": "1002",
+                          "application": "platform-demo",
+                          "environment": "dev"
+                        }
+                      },
+                      "sensitive_values": {
+                        "tags": {},
+                        "tags_all": {}
+                      }
+                    },
+                    {
+                      "address": "module.eks.module.eks.module.kms.aws_kms_alias.this[\"cluster\"]",
+                      "mode": "managed",
+                      "type": "aws_kms_alias",
+                      "name": "this",
+                      "provider_name": "registry.terraform.io/hashicorp/aws",
+                      "index": "cluster",
+                      "schema_version": 0,
+                      "values": {
+                        "name": "alias/eks/sandisk-demo-eks",
+                        "region": "us-east-1"
+                      },
+                      "sensitive_values": {}
+                    }
+                  ]
+                },
+                {
+                  "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"]",
+                  "resources": [
+                    {
+                      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_launch_template.this[0]",
+                      "mode": "managed",
+                      "type": "aws_launch_template",
+                      "name": "this",
+                      "provider_name": "registry.terraform.io/hashicorp/aws",
+                      "index": 0,
+                      "schema_version": 0,
+                      "values": {
+                        "name_prefix": "default-",
+                        "description": "Custom launch template for default EKS managed node group",
+                        "update_default_version": true,
+                        "metadata_options": [
+                          {
+                            "http_endpoint": "enabled",
+                            "http_put_response_hop_limit": 2,
+                            "http_tokens": "required"
+                          }
+                        ],
+                        "tag_specifications": [
+                          {
+                            "resource_type": "instance",
+                            "tags": {
+                              "owner": "amitvaja-prama",
+                              "business_unit": "Corporate-IT",
+                              "department_name": "Platform-Engineering",
+                              "department_number": "1002",
+                              "application": "platform-demo",
+                              "environment": "dev"
+                            }
+                          },
+                          {
+                            "resource_type": "volume",
+                            "tags": {
+                              "owner": "amitvaja-prama",
+                              "business_unit": "Corporate-IT",
+                              "department_name": "Platform-Engineering",
+                              "department_number": "1002",
+                              "application": "platform-demo",
+                              "environment": "dev"
+                            }
+                          },
+                          {
+                            "resource_type": "network-interface",
+                            "tags": {
+                              "owner": "amitvaja-prama",
+                              "business_unit": "Corporate-IT",
+                              "department_name": "Platform-Engineering",
+                              "department_number": "1002",
+                              "application": "platform-demo",
+                              "environment": "dev"
+                            }
+                          }
+                        ],
+                        "region": "us-east-1",
+                        "tags": null,
+                        "tags_all": {
+                          "owner": "amitvaja-prama",
+                          "business_unit": "Corporate-IT",
+                          "department_name": "Platform-Engineering",
+                          "department_number": "1002",
+                          "application": "platform-demo",
+                          "environment": "dev"
+                        }
+                      },
+                      "sensitive_values": {
+                        "tags": {},
+                        "tags_all": {}
+                      }
+                    },
+                    {
+                      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_eks_node_group.this[0]",
+                      "mode": "managed",
+                      "type": "aws_eks_node_group",
+                      "name": "this",
+                      "provider_name": "registry.terraform.io/hashicorp/aws",
+                      "index": 0,
+                      "schema_version": 0,
+                      "values": {
+                        "cluster_name": "sandisk-demo-eks",
+                        "node_group_name_prefix": "default-",
+                        "ami_type": "AL2023_x86_64_STANDARD",
+                        "capacity_type": "ON_DEMAND",
+                        "instance_types": [
+                          "m6i.large"
+                        ],
+                        "subnet_ids": [
+                          "subnet-0aaa1111bbbb2222c",
+                          "subnet-0ddd3333eeee4444f"
+                        ],
+                        "version": "1.37",
+                        "scaling_config": [
+                          {
+                            "desired_size": 2,
+                            "max_size": 2,
+                            "min_size": 2
+                          }
+                        ],
+                        "update_config": [
+                          {
+                            "max_unavailable_percentage": 33,
+                            "max_unavailable": null
+                          }
+                        ],
+                        "region": "us-east-1",
+                        "tags": {
+                          "Name": "default"
+                        },
+                        "tags_all": {
+                          "owner": "amitvaja-prama",
+                          "business_unit": "Corporate-IT",
+                          "department_name": "Platform-Engineering",
+                          "department_number": "1002",
+                          "application": "platform-demo",
+                          "environment": "dev",
+                          "Name": "default"
+                        }
+                      },
+                      "sensitive_values": {
+                        "tags": {},
+                        "tags_all": {}
+                      }
+                    },
+                    {
+                      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_iam_role.this[0]",
+                      "mode": "managed",
+                      "type": "aws_iam_role",
+                      "name": "this",
+                      "provider_name": "registry.terraform.io/hashicorp/aws",
+                      "index": 0,
+                      "schema_version": 0,
+                      "values": {
+                        "name_prefix": "default-eks-node-group-",
+                        "path": "/sbd/",
+                        "max_session_duration": 3600,
+                        "region": "us-east-1",
+                        "tags": null,
+                        "tags_all": {
+                          "owner": "amitvaja-prama",
+                          "business_unit": "Corporate-IT",
+                          "department_name": "Platform-Engineering",
+                          "department_number": "1002",
+                          "application": "platform-demo",
+                          "environment": "dev"
+                        }
+                      },
+                      "sensitive_values": {
+                        "tags": {},
+                        "tags_all": {}
+                      }
+                    },
+                    {
+                      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_iam_role_policy_attachment.this[\"AmazonEKSWorkerNodePolicy\"]",
+                      "mode": "managed",
+                      "type": "aws_iam_role_policy_attachment",
+                      "name": "this",
+                      "provider_name": "registry.terraform.io/hashicorp/aws",
+                      "index": "AmazonEKSWorkerNodePolicy",
+                      "schema_version": 0,
+                      "values": {
+                        "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+                        "region": "us-east-1"
+                      },
+                      "sensitive_values": {}
+                    },
+                    {
+                      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_iam_role_policy_attachment.this[\"AmazonEC2ContainerRegistryReadOnly\"]",
+                      "mode": "managed",
+                      "type": "aws_iam_role_policy_attachment",
+                      "name": "this",
+                      "provider_name": "registry.terraform.io/hashicorp/aws",
+                      "index": "AmazonEC2ContainerRegistryReadOnly",
+                      "schema_version": 0,
+                      "values": {
+                        "policy_arn": "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+                        "region": "us-east-1"
+                      },
+                      "sensitive_values": {}
+                    },
+                    {
+                      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_iam_role_policy_attachment.this[\"AmazonEKS_CNI_Policy\"]",
+                      "mode": "managed",
+                      "type": "aws_iam_role_policy_attachment",
+                      "name": "this",
+                      "provider_name": "registry.terraform.io/hashicorp/aws",
+                      "index": "AmazonEKS_CNI_Policy",
+                      "schema_version": 0,
+                      "values": {
+                        "policy_arn": "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+                        "region": "us-east-1"
+                      },
+                      "sensitive_values": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "module.eks.module.eks.aws_eks_cluster.this[0]",
+      "mode": "managed",
+      "type": "aws_eks_cluster",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "sandisk-demo-eks",
+          "version": "1.37",
+          "bootstrap_self_managed_addons": false,
+          "enabled_cluster_log_types": [
+            "api",
+            "audit",
+            "authenticator"
+          ],
+          "access_config": [
+            {
+              "authentication_mode": "API",
+              "bootstrap_cluster_creator_admin_permissions": false
+            }
+          ],
+          "vpc_config": [
+            {
+              "endpoint_private_access": true,
+              "endpoint_public_access": true,
+              "public_access_cidrs": [
+                "54.84.86.123/32",
+                "42.106.16.190/32"
+              ],
+              "subnet_ids": [
+                "subnet-0aaa1111bbbb2222c",
+                "subnet-0ddd3333eeee4444f"
+              ]
+            }
+          ],
+          "kubernetes_network_config": [
+            {
+              "ip_family": "ipv4"
+            }
+          ],
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "endpoint": true,
+          "certificate_authority": true,
+          "identity": true,
+          "role_arn": true,
+          "encryption_config": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.aws_cloudwatch_log_group.this[0]",
+      "mode": "managed",
+      "type": "aws_cloudwatch_log_group",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "/aws/eks/sandisk-demo-eks/cluster",
+          "retention_in_days": 90,
+          "skip_destroy": false,
+          "region": "us-east-1",
+          "tags": {
+            "Name": "/aws/eks/sandisk-demo-eks/cluster"
+          },
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev",
+            "Name": "/aws/eks/sandisk-demo-eks/cluster"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group.cluster[0]",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "cluster",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name_prefix": "sandisk-demo-eks-cluster-",
+          "description": "EKS cluster security group",
+          "vpc_id": "vpc-0abc1234def567890",
+          "region": "us-east-1",
+          "tags": {
+            "Name": "sandisk-demo-eks-cluster"
+          },
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev",
+            "Name": "sandisk-demo-eks-cluster"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "name": true,
+          "ingress": true,
+          "egress": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.cluster[\"ingress_nodes_443\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "cluster",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "description": "Node groups to cluster API",
+          "cidr_blocks": null,
+          "self": null,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true,
+          "source_security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "ingress_nodes_443"
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group.node[0]",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name_prefix": "sandisk-demo-eks-node-",
+          "description": "EKS node shared security group",
+          "vpc_id": "vpc-0abc1234def567890",
+          "region": "us-east-1",
+          "tags": {
+            "Name": "sandisk-demo-eks-node",
+            "kubernetes.io/cluster/sandisk-demo-eks": "owned"
+          },
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev",
+            "Name": "sandisk-demo-eks-node",
+            "kubernetes.io/cluster/sandisk-demo-eks": "owned"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "name": true,
+          "ingress": true,
+          "egress": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_443\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "description": "Cluster API to node groups",
+          "cidr_blocks": null,
+          "self": null,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true,
+          "source_security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "ingress_cluster_443"
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_kubelet\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 10250,
+          "to_port": 10250,
+          "description": "Cluster API to node kubelets",
+          "cidr_blocks": null,
+          "self": null,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true,
+          "source_security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "ingress_cluster_kubelet"
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_self_coredns_tcp\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 53,
+          "to_port": 53,
+          "description": "Node to node CoreDNS",
+          "cidr_blocks": null,
+          "self": true,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "ingress_self_coredns_tcp"
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_self_coredns_udp\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "udp",
+          "from_port": 53,
+          "to_port": 53,
+          "description": "Node to node CoreDNS UDP",
+          "cidr_blocks": null,
+          "self": true,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "ingress_self_coredns_udp"
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_nodes_ephemeral\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 1025,
+          "to_port": 65535,
+          "description": "Node to node ingress on ephemeral ports",
+          "cidr_blocks": null,
+          "self": true,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "ingress_nodes_ephemeral"
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_4443_webhook\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 4443,
+          "to_port": 4443,
+          "description": "Cluster API to node 4443/tcp webhook",
+          "cidr_blocks": null,
+          "self": null,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true,
+          "source_security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "ingress_cluster_4443_webhook"
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_10251_webhook\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 10251,
+          "to_port": 10251,
+          "description": "Cluster API to node 10251/tcp webhook",
+          "cidr_blocks": null,
+          "self": null,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true,
+          "source_security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "ingress_cluster_10251_webhook"
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_6443_webhook\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 6443,
+          "to_port": 6443,
+          "description": "Cluster API to node 6443/tcp webhook",
+          "cidr_blocks": null,
+          "self": null,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true,
+          "source_security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "ingress_cluster_6443_webhook"
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_8443_webhook\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 8443,
+          "to_port": 8443,
+          "description": "Cluster API to node 8443/tcp webhook",
+          "cidr_blocks": null,
+          "self": null,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true,
+          "source_security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "ingress_cluster_8443_webhook"
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.node[\"ingress_cluster_9443_webhook\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "ingress",
+          "protocol": "tcp",
+          "from_port": 9443,
+          "to_port": 9443,
+          "description": "Cluster API to node 9443/tcp webhook",
+          "cidr_blocks": null,
+          "self": null,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true,
+          "source_security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "ingress_cluster_9443_webhook"
+    },
+    {
+      "address": "module.eks.module.eks.aws_security_group_rule.node[\"egress_all\"]",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "node",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "egress",
+          "protocol": "-1",
+          "from_port": 0,
+          "to_port": 0,
+          "description": "Allow all egress",
+          "cidr_blocks": [
+            "0.0.0.0/0"
+          ],
+          "self": null,
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "egress_all"
+    },
+    {
+      "address": "module.eks.module.eks.aws_iam_role.this[0]",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name_prefix": "sandisk-demo-eks-cluster-",
+          "path": "/sbd/",
+          "max_session_duration": 3600,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "name": true,
+          "unique_id": true,
+          "assume_role_policy": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.aws_iam_role_policy_attachment.this[\"AmazonEKSClusterPolicy\"]",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "role": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "AmazonEKSClusterPolicy"
+    },
+    {
+      "address": "module.eks.module.eks.aws_iam_policy.cluster_encryption[0]",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "cluster_encryption",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name_prefix": "sandisk-demo-eks-cluster-ClusterEncryption",
+          "path": "/sbd/",
+          "description": "Cluster encryption policy to allow cluster role to utilize CMK provided",
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "name": true,
+          "policy": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.aws_iam_role_policy_attachment.cluster_encryption[0]",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "cluster_encryption",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "role": true,
+          "policy_arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.aws_iam_openid_connect_provider.oidc_provider[0]",
+      "mode": "managed",
+      "type": "aws_iam_openid_connect_provider",
+      "name": "oidc_provider",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "client_id_list": [
+            "sts.amazonaws.com"
+          ],
+          "region": "us-east-1",
+          "tags": {
+            "Name": "sandisk-demo-eks-eks-irsa"
+          },
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev",
+            "Name": "sandisk-demo-eks-eks-irsa"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "url": true,
+          "thumbprint_list": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.aws_eks_access_entry.this[\"admin\"]",
+      "mode": "managed",
+      "type": "aws_eks_access_entry",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "sandisk-demo-eks",
+          "principal_arn": "arn:aws:iam::704019167181:role/sbd-eks-admin",
+          "type": "STANDARD",
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "access_entry_arn": true,
+          "kubernetes_groups": true,
+          "user_name": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "admin"
+    },
+    {
+      "address": "module.eks.module.eks.aws_eks_access_entry.this[\"backstage\"]",
+      "mode": "managed",
+      "type": "aws_eks_access_entry",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "sandisk-demo-eks",
+          "principal_arn": "arn:aws:iam::704019167181:role/sbd-backstage-eks-read",
+          "type": "STANDARD",
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "access_entry_arn": true,
+          "kubernetes_groups": true,
+          "user_name": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "backstage"
+    },
+    {
+      "address": "module.eks.module.eks.aws_eks_access_entry.this[\"cluster_creator\"]",
+      "mode": "managed",
+      "type": "aws_eks_access_entry",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "sandisk-demo-eks",
+          "principal_arn": "arn:aws:iam::704019167181:role/sbd-gha-apply",
+          "type": "STANDARD",
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "access_entry_arn": true,
+          "kubernetes_groups": true,
+          "user_name": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "cluster_creator"
+    },
+    {
+      "address": "module.eks.module.eks.aws_eks_access_policy_association.this[\"admin_admin\"]",
+      "mode": "managed",
+      "type": "aws_eks_access_policy_association",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "sandisk-demo-eks",
+          "principal_arn": "arn:aws:iam::704019167181:role/sbd-eks-admin",
+          "policy_arn": "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy",
+          "access_scope": [
+            {
+              "type": "cluster",
+              "namespaces": null
+            }
+          ],
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "associated_at": true,
+          "modified_at": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "admin_admin"
+    },
+    {
+      "address": "module.eks.module.eks.aws_eks_access_policy_association.this[\"backstage_view\"]",
+      "mode": "managed",
+      "type": "aws_eks_access_policy_association",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "sandisk-demo-eks",
+          "principal_arn": "arn:aws:iam::704019167181:role/sbd-backstage-eks-read",
+          "policy_arn": "arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy",
+          "access_scope": [
+            {
+              "type": "cluster",
+              "namespaces": null
+            }
+          ],
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "associated_at": true,
+          "modified_at": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "backstage_view"
+    },
+    {
+      "address": "module.eks.module.eks.aws_eks_access_policy_association.this[\"cluster_creator_admin\"]",
+      "mode": "managed",
+      "type": "aws_eks_access_policy_association",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "sandisk-demo-eks",
+          "principal_arn": "arn:aws:iam::704019167181:role/sbd-gha-apply",
+          "policy_arn": "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy",
+          "access_scope": [
+            {
+              "type": "cluster",
+              "namespaces": null
+            }
+          ],
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "associated_at": true,
+          "modified_at": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "cluster_creator_admin"
+    },
+    {
+      "address": "module.eks.module.eks.aws_eks_addon.before_compute[\"vpc-cni\"]",
+      "mode": "managed",
+      "type": "aws_eks_addon",
+      "name": "before_compute",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "sandisk-demo-eks",
+          "addon_name": "vpc-cni",
+          "preserve": true,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "addon_version": true,
+          "configuration_values": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "vpc-cni"
+    },
+    {
+      "address": "module.eks.module.eks.aws_eks_addon.before_compute[\"eks-pod-identity-agent\"]",
+      "mode": "managed",
+      "type": "aws_eks_addon",
+      "name": "before_compute",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "sandisk-demo-eks",
+          "addon_name": "eks-pod-identity-agent",
+          "preserve": true,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "addon_version": true,
+          "configuration_values": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "eks-pod-identity-agent"
+    },
+    {
+      "address": "module.eks.module.eks.aws_eks_addon.this[\"coredns\"]",
+      "mode": "managed",
+      "type": "aws_eks_addon",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "sandisk-demo-eks",
+          "addon_name": "coredns",
+          "preserve": true,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "addon_version": true,
+          "configuration_values": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "coredns"
+    },
+    {
+      "address": "module.eks.module.eks.aws_eks_addon.this[\"kube-proxy\"]",
+      "mode": "managed",
+      "type": "aws_eks_addon",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "sandisk-demo-eks",
+          "addon_name": "kube-proxy",
+          "preserve": true,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "addon_version": true,
+          "configuration_values": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks",
+      "index": "kube-proxy"
+    },
+    {
+      "address": "module.eks.module.eks.time_sleep.this[0]",
+      "mode": "managed",
+      "type": "time_sleep",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/time",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "create_duration": "30s",
+          "triggers": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.module.kms.aws_kms_key.this[0]",
+      "mode": "managed",
+      "type": "aws_kms_key",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "sandisk-demo-eks cluster encryption key",
+          "enable_key_rotation": true,
+          "is_enabled": true,
+          "key_usage": "ENCRYPT_DECRYPT",
+          "deletion_window_in_days": null,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "key_id": true,
+          "policy": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks.module.kms",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.module.kms.aws_kms_alias.this[\"cluster\"]",
+      "mode": "managed",
+      "type": "aws_kms_alias",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "alias/eks/sandisk-demo-eks",
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "target_key_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks.module.kms",
+      "index": "cluster"
+    },
+    {
+      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_launch_template.this[0]",
+      "mode": "managed",
+      "type": "aws_launch_template",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name_prefix": "default-",
+          "description": "Custom launch template for default EKS managed node group",
+          "update_default_version": true,
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_put_response_hop_limit": 2,
+              "http_tokens": "required"
+            }
+          ],
+          "tag_specifications": [
+            {
+              "resource_type": "instance",
+              "tags": {
+                "owner": "amitvaja-prama",
+                "business_unit": "Corporate-IT",
+                "department_name": "Platform-Engineering",
+                "department_number": "1002",
+                "application": "platform-demo",
+                "environment": "dev"
+              }
+            },
+            {
+              "resource_type": "volume",
+              "tags": {
+                "owner": "amitvaja-prama",
+                "business_unit": "Corporate-IT",
+                "department_name": "Platform-Engineering",
+                "department_number": "1002",
+                "application": "platform-demo",
+                "environment": "dev"
+              }
+            },
+            {
+              "resource_type": "network-interface",
+              "tags": {
+                "owner": "amitvaja-prama",
+                "business_unit": "Corporate-IT",
+                "department_name": "Platform-Engineering",
+                "department_number": "1002",
+                "application": "platform-demo",
+                "environment": "dev"
+              }
+            }
+          ],
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "latest_version": true,
+          "name": true,
+          "vpc_security_group_ids": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"]",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_eks_node_group.this[0]",
+      "mode": "managed",
+      "type": "aws_eks_node_group",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "sandisk-demo-eks",
+          "node_group_name_prefix": "default-",
+          "ami_type": "AL2023_x86_64_STANDARD",
+          "capacity_type": "ON_DEMAND",
+          "instance_types": [
+            "m6i.large"
+          ],
+          "subnet_ids": [
+            "subnet-0aaa1111bbbb2222c",
+            "subnet-0ddd3333eeee4444f"
+          ],
+          "version": "1.37",
+          "scaling_config": [
+            {
+              "desired_size": 2,
+              "max_size": 2,
+              "min_size": 2
+            }
+          ],
+          "update_config": [
+            {
+              "max_unavailable_percentage": 33,
+              "max_unavailable": null
+            }
+          ],
+          "region": "us-east-1",
+          "tags": {
+            "Name": "default"
+          },
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev",
+            "Name": "default"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "node_group_name": true,
+          "node_role_arn": true,
+          "launch_template": true,
+          "resources": true,
+          "status": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"]",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_iam_role.this[0]",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name_prefix": "default-eks-node-group-",
+          "path": "/sbd/",
+          "max_session_duration": 3600,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Corporate-IT",
+            "department_name": "Platform-Engineering",
+            "department_number": "1002",
+            "application": "platform-demo",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "name": true,
+          "unique_id": true,
+          "assume_role_policy": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"]",
+      "index": 0
+    },
+    {
+      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_iam_role_policy_attachment.this[\"AmazonEKSWorkerNodePolicy\"]",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "role": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"]",
+      "index": "AmazonEKSWorkerNodePolicy"
+    },
+    {
+      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_iam_role_policy_attachment.this[\"AmazonEC2ContainerRegistryReadOnly\"]",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "policy_arn": "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "role": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"]",
+      "index": "AmazonEC2ContainerRegistryReadOnly"
+    },
+    {
+      "address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_iam_role_policy_attachment.this[\"AmazonEKS_CNI_Policy\"]",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "policy_arn": "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true,
+          "role": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.eks.module.eks.module.eks_managed_node_group[\"default\"]",
+      "index": "AmazonEKS_CNI_Policy"
+    }
+  ],
+  "output_changes": {
+    "cluster_name": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    },
+    "cluster_endpoint": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    },
+    "cluster_certificate_authority_data": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "~> 6.75.0",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-1"
+          },
+          "default_tags": [
+            {
+              "tags": {
+                "constant_value": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Corporate-IT",
+                  "department_name": "Platform-Engineering",
+                  "department_number": "1002",
+                  "application": "platform-demo",
+                  "environment": "dev"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "root_module": {
+      "module_calls": {
+        "eks": {
+          "source": "git::https://github.com/sandisk-backstage-demo/terraform-modules.git//modules/eks-cluster?ref=v0.1.0",
+          "expressions": {
+            "name": {
+              "constant_value": "sandisk-demo-eks"
+            },
+            "environment": {
+              "constant_value": "dev"
+            },
+            "node_instance_type": {
+              "constant_value": "m6i.large"
+            },
+            "node_count": {
+              "constant_value": "2"
+            },
+            "kubernetes_version": {
+              "constant_value": "1.37"
+            },
+            "admin_principal_arn": {
+              "constant_value": "arn:aws:iam::704019167181:role/sbd-eks-admin"
+            },
+            "backstage_role_arn": {
+              "constant_value": "arn:aws:iam::704019167181:role/sbd-backstage-eks-read"
+            },
+            "public_access_cidrs": {
+              "constant_value": [
+                "54.84.86.123/32",
+                "42.106.16.190/32"
+              ]
+            }
+          },
+          "module": {}
+        }
+      }
+    }
+  },
+  "relevant_attributes": [],
+  "timestamp": "2026-01-15T10:00:00Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

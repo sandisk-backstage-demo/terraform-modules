@@ -1,0 +1,83 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "infracostCommand": "breakdown",
+    "vcsBranch": "request/orders-api"
+  },
+  "currency": "USD",
+  "projects": [
+    {
+      "name": "requests/orders-api",
+      "metadata": {
+        "path": "requests/orders-api/plan.json",
+        "type": "terraform_plan_json"
+      },
+      "pastBreakdown": {
+        "resources": [],
+        "totalHourlyCost": "0",
+        "totalMonthlyCost": "0"
+      },
+      "breakdown": {
+        "resources": [
+          {
+            "name": "module.request.aws_instance.app",
+            "resourceType": "aws_instance",
+            "hourlyCost": "0.3328",
+            "monthlyCost": "242.94"
+          },
+          {
+            "name": "module.request.aws_db_instance.db",
+            "resourceType": "aws_db_instance",
+            "hourlyCost": "0.0192",
+            "monthlyCost": "14.02"
+          },
+          {
+            "name": "module.request.aws_ecs_task_definition.svc",
+            "resourceType": "aws_ecs_task_definition",
+            "hourlyCost": "0.0123",
+            "monthlyCost": "9.01"
+          },
+          {
+            "name": "module.request.aws_lb.svc",
+            "resourceType": "aws_lb",
+            "hourlyCost": "0.0225",
+            "monthlyCost": "16.43"
+          },
+          {
+            "name": "module.request.aws_eks_cluster.this",
+            "resourceType": "aws_eks_cluster",
+            "hourlyCost": "0.1000",
+            "monthlyCost": "73.00"
+          },
+          {
+            "name": "module.request.aws_eks_node_group.default",
+            "resourceType": "aws_eks_node_group",
+            "hourlyCost": "0.1920",
+            "monthlyCost": "140.16"
+          }
+        ],
+        "totalHourlyCost": "0.6788",
+        "totalMonthlyCost": "495.56"
+      },
+      "diff": {
+        "totalHourlyCost": "0.6788",
+        "totalMonthlyCost": "495.56"
+      },
+      "summary": {
+        "totalDetectedResources": 6,
+        "totalSupportedResources": 6
+      }
+    }
+  ],
+  "totalHourlyCost": "0.6788",
+  "totalMonthlyCost": "495.56",
+  "pastTotalHourlyCost": "0",
+  "pastTotalMonthlyCost": "0",
+  "diffTotalHourlyCost": "0.6788",
+  "diffTotalMonthlyCost": "495.56",
+  "timeGenerated": "2025-01-15T10:01:00Z",
+  "summary": {
+    "totalDetectedResources": 6,
+    "totalSupportedResources": 6
+  }
+}

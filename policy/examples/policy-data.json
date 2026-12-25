@@ -1,0 +1,4 @@
+{
+  "approved_amis": ["ami-0123456789abcdef0"],
+  "request_environment": "dev"
+}

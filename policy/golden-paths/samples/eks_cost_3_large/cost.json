@@ -1,0 +1,62 @@
+{
+  "version": "0.2",
+  "currency": "USD",
+  "projects": [
+    {
+      "name": "requests/eks/sandisk-demo-eks (3 x m6i.large)",
+      "metadata": {
+        "path": "requests/eks/sandisk-demo-eks (3 x m6i.large)",
+        "type": "terraform_plan_json"
+      },
+      "breakdown": {
+        "resources": [
+          {
+            "name": "module.eks.module.eks.aws_eks_cluster.this[0]",
+            "monthlyCost": "73.00",
+            "costComponents": [
+              {
+                "name": "EKS cluster",
+                "monthlyCost": "73.00"
+              }
+            ]
+          },
+          {
+            "name": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_eks_node_group.this[0]",
+            "monthlyCost": "215.04",
+            "costComponents": [
+              {
+                "name": "Instance usage (Linux/UNIX, on-demand, m6i.large)",
+                "monthlyCost": "210.24"
+              },
+              {
+                "name": "Storage (general purpose SSD, gp3, 20 GB per node)",
+                "monthlyCost": "4.80"
+              }
+            ]
+          },
+          {
+            "name": "module.eks.module.eks.module.kms.aws_kms_key.this[0]",
+            "monthlyCost": "1.00",
+            "costComponents": [
+              {
+                "name": "Customer master key",
+                "monthlyCost": "1.00"
+              }
+            ]
+          }
+        ],
+        "totalHourlyCost": "0.3959",
+        "totalMonthlyCost": "289.04"
+      }
+    }
+  ],
+  "totalHourlyCost": "0.3959",
+  "totalMonthlyCost": "289.04",
+  "pastTotalMonthlyCost": "0",
+  "diffTotalMonthlyCost": "289.04",
+  "timeGenerated": "2026-01-15T10:00:00Z",
+  "summary": {
+    "totalDetectedResources": 3,
+    "totalSupportedResources": 3
+  }
+}

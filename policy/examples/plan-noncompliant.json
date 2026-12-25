@@ -1,0 +1,714 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {
+      "child_modules": [
+        {
+          "address": "module.request",
+          "resources": [
+            {
+              "address": "module.request.aws_instance.app",
+              "mode": "managed",
+              "type": "aws_instance",
+              "name": "app",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "ami": "ami-0123456789abcdef0",
+                "instance_type": "t3.2xlarge",
+                "associate_public_ip_address": false,
+                "subnet_id": "subnet-0aaa1111bbbb2222c",
+                "monitoring": false,
+                "metadata_options": [
+                  {
+                    "http_endpoint": "enabled",
+                    "http_tokens": "required"
+                  }
+                ],
+                "root_block_device": [
+                  {
+                    "encrypted": true,
+                    "volume_size": 30,
+                    "volume_type": "gp3"
+                  }
+                ],
+                "region": "us-east-1",
+                "tags": {
+                  "Name": "orders-api-app"
+                },
+                "tags_all": {
+                  "owner": "jane.doe",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "application": "orders-api",
+                  "environment": "dev",
+                  "Name": "orders-api-app"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.request.aws_security_group.app",
+              "mode": "managed",
+              "type": "aws_security_group",
+              "name": "app",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "orders-api-app",
+                "description": "orders-api app tier",
+                "vpc_id": "vpc-0abc1234def567890",
+                "ingress": [
+                  {
+                    "cidr_blocks": [
+                      "10.20.0.0/16"
+                    ],
+                    "description": "HTTPS from VPC",
+                    "from_port": 443,
+                    "to_port": 443,
+                    "protocol": "tcp",
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "security_groups": [],
+                    "self": false
+                  }
+                ],
+                "egress": [
+                  {
+                    "cidr_blocks": [
+                      "0.0.0.0/0"
+                    ],
+                    "description": "All outbound",
+                    "from_port": 0,
+                    "to_port": 0,
+                    "protocol": "-1",
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "security_groups": [],
+                    "self": false
+                  }
+                ],
+                "region": "us-east-1",
+                "tags": {
+                  "Name": "orders-api-app"
+                },
+                "tags_all": {
+                  "owner": "jane.doe",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "application": "orders-api",
+                  "department_number": "1001",
+                  "environment": "dev",
+                  "Name": "orders-api-app"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.request.aws_vpc_security_group_ingress_rule.app_http",
+              "mode": "managed",
+              "type": "aws_vpc_security_group_ingress_rule",
+              "name": "app_http",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "cidr_ipv4": "10.20.0.0/16",
+                "description": "HTTP from VPC",
+                "from_port": 8080,
+                "to_port": 8080,
+                "ip_protocol": "tcp",
+                "region": "us-east-1",
+                "tags": {
+                  "Name": "orders-api-app_http"
+                },
+                "tags_all": {
+                  "owner": "jane.doe",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "application": "orders-api",
+                  "department_number": "1001",
+                  "environment": "dev",
+                  "Name": "orders-api-app_http"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.request.aws_db_instance.db",
+              "mode": "managed",
+              "type": "aws_db_instance",
+              "name": "db",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "identifier": "orders-api-db",
+                "engine": "postgres",
+                "engine_version": "16.4",
+                "instance_class": "db.t4g.micro",
+                "allocated_storage": 20,
+                "storage_encrypted": true,
+                "publicly_accessible": false,
+                "multi_az": false,
+                "skip_final_snapshot": true,
+                "db_subnet_group_name": "orders-api-db",
+                "region": "us-east-1",
+                "tags": {
+                  "Name": "orders-api-db"
+                },
+                "tags_all": {
+                  "owner": "jane.doe",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "application": "orders-api",
+                  "department_number": "1001",
+                  "environment": "dev",
+                  "Name": "orders-api-db"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.request.aws_ecs_task_definition.svc",
+              "mode": "managed",
+              "type": "aws_ecs_task_definition",
+              "name": "svc",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "family": "orders-api-svc",
+                "cpu": "256",
+                "memory": "512",
+                "network_mode": "awsvpc",
+                "requires_compatibilities": [
+                  "FARGATE"
+                ],
+                "container_definitions": "[{\"name\": \"app\", \"image\": \"public.ecr.aws/nginx/nginx:stable\", \"essential\": true, \"portMappings\": [{\"containerPort\": 8080, \"protocol\": \"tcp\"}]}]",
+                "region": "us-east-1",
+                "tags": {
+                  "Name": "orders-api-svc"
+                },
+                "tags_all": {
+                  "owner": "jane.doe",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "application": "orders-api",
+                  "department_number": "1001",
+                  "environment": "dev",
+                  "Name": "orders-api-svc"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.request.aws_lb.svc",
+              "mode": "managed",
+              "type": "aws_lb",
+              "name": "svc",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "orders-api-svc",
+                "internal": true,
+                "load_balancer_type": "application",
+                "subnets": [
+                  "subnet-0aaa1111bbbb2222c",
+                  "subnet-0ddd3333eeee4444f"
+                ],
+                "region": "us-east-1",
+                "tags": {
+                  "Name": "orders-api-svc"
+                },
+                "tags_all": {
+                  "owner": "jane.doe",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "application": "orders-api",
+                  "department_number": "1001",
+                  "environment": "dev",
+                  "Name": "orders-api-svc"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.request.aws_eks_node_group.default",
+              "mode": "managed",
+              "type": "aws_eks_node_group",
+              "name": "default",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "cluster_name": "orders-api",
+                "node_group_name": "orders-api-default",
+                "instance_types": [
+                  "m6i.large"
+                ],
+                "capacity_type": "ON_DEMAND",
+                "subnet_ids": [
+                  "subnet-0aaa1111bbbb2222c",
+                  "subnet-0ddd3333eeee4444f"
+                ],
+                "scaling_config": [
+                  {
+                    "desired_size": 2,
+                    "min_size": 2,
+                    "max_size": 4
+                  }
+                ],
+                "region": "us-east-1",
+                "tags": {
+                  "Name": "orders-api-default"
+                },
+                "tags_all": {
+                  "owner": "jane.doe",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "application": "orders-api",
+                  "department_number": "1001",
+                  "environment": "dev",
+                  "Name": "orders-api-default"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "module.request.aws_instance.app",
+      "module_address": "module.request",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "ami": "ami-0123456789abcdef0",
+          "instance_type": "t3.2xlarge",
+          "associate_public_ip_address": false,
+          "subnet_id": "subnet-0aaa1111bbbb2222c",
+          "monitoring": false,
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_tokens": "required"
+            }
+          ],
+          "root_block_device": [
+            {
+              "encrypted": true,
+              "volume_size": 30,
+              "volume_type": "gp3"
+            }
+          ],
+          "region": "us-east-1",
+          "tags": {
+            "Name": "orders-api-app"
+          },
+          "tags_all": {
+            "owner": "jane.doe",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "application": "orders-api",
+            "environment": "dev",
+            "Name": "orders-api-app"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "private_ip": true,
+          "public_ip": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "module.request.aws_security_group.app",
+      "module_address": "module.request",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "orders-api-app",
+          "description": "orders-api app tier",
+          "vpc_id": "vpc-0abc1234def567890",
+          "ingress": [
+            {
+              "cidr_blocks": [
+                "10.20.0.0/16"
+              ],
+              "description": "HTTPS from VPC",
+              "from_port": 443,
+              "to_port": 443,
+              "protocol": "tcp",
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": [],
+              "self": false
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "All outbound",
+              "from_port": 0,
+              "to_port": 0,
+              "protocol": "-1",
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": [],
+              "self": false
+            }
+          ],
+          "region": "us-east-1",
+          "tags": {
+            "Name": "orders-api-app"
+          },
+          "tags_all": {
+            "owner": "jane.doe",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "application": "orders-api",
+            "department_number": "1001",
+            "environment": "dev",
+            "Name": "orders-api-app"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "module.request.aws_vpc_security_group_ingress_rule.app_http",
+      "module_address": "module.request",
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "app_http",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cidr_ipv4": "10.20.0.0/16",
+          "description": "HTTP from VPC",
+          "from_port": 8080,
+          "to_port": 8080,
+          "ip_protocol": "tcp",
+          "region": "us-east-1",
+          "tags": {
+            "Name": "orders-api-app_http"
+          },
+          "tags_all": {
+            "owner": "jane.doe",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "application": "orders-api",
+            "department_number": "1001",
+            "environment": "dev",
+            "Name": "orders-api-app_http"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "security_group_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "module.request.aws_db_instance.db",
+      "module_address": "module.request",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "db",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "identifier": "orders-api-db",
+          "engine": "postgres",
+          "engine_version": "16.4",
+          "instance_class": "db.t4g.micro",
+          "allocated_storage": 20,
+          "storage_encrypted": true,
+          "publicly_accessible": false,
+          "multi_az": false,
+          "skip_final_snapshot": true,
+          "db_subnet_group_name": "orders-api-db",
+          "region": "us-east-1",
+          "tags": {
+            "Name": "orders-api-db"
+          },
+          "tags_all": {
+            "owner": "jane.doe",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "application": "orders-api",
+            "department_number": "1001",
+            "environment": "dev",
+            "Name": "orders-api-db"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "endpoint": true,
+          "address": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "module.request.aws_ecs_task_definition.svc",
+      "module_address": "module.request",
+      "mode": "managed",
+      "type": "aws_ecs_task_definition",
+      "name": "svc",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "family": "orders-api-svc",
+          "cpu": "256",
+          "memory": "512",
+          "network_mode": "awsvpc",
+          "requires_compatibilities": [
+            "FARGATE"
+          ],
+          "container_definitions": "[{\"name\": \"app\", \"image\": \"public.ecr.aws/nginx/nginx:stable\", \"essential\": true, \"portMappings\": [{\"containerPort\": 8080, \"protocol\": \"tcp\"}]}]",
+          "region": "us-east-1",
+          "tags": {
+            "Name": "orders-api-svc"
+          },
+          "tags_all": {
+            "owner": "jane.doe",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "application": "orders-api",
+            "department_number": "1001",
+            "environment": "dev",
+            "Name": "orders-api-svc"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "revision": true,
+          "execution_role_arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "module.request.aws_lb.svc",
+      "module_address": "module.request",
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "svc",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "orders-api-svc",
+          "internal": true,
+          "load_balancer_type": "application",
+          "subnets": [
+            "subnet-0aaa1111bbbb2222c",
+            "subnet-0ddd3333eeee4444f"
+          ],
+          "region": "us-east-1",
+          "tags": {
+            "Name": "orders-api-svc"
+          },
+          "tags_all": {
+            "owner": "jane.doe",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "application": "orders-api",
+            "department_number": "1001",
+            "environment": "dev",
+            "Name": "orders-api-svc"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "dns_name": true,
+          "zone_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "module.request.aws_eks_node_group.default",
+      "module_address": "module.request",
+      "mode": "managed",
+      "type": "aws_eks_node_group",
+      "name": "default",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cluster_name": "orders-api",
+          "node_group_name": "orders-api-default",
+          "instance_types": [
+            "m6i.large"
+          ],
+          "capacity_type": "ON_DEMAND",
+          "subnet_ids": [
+            "subnet-0aaa1111bbbb2222c",
+            "subnet-0ddd3333eeee4444f"
+          ],
+          "scaling_config": [
+            {
+              "desired_size": 2,
+              "min_size": 2,
+              "max_size": 4
+            }
+          ],
+          "region": "us-east-1",
+          "tags": {
+            "Name": "orders-api-default"
+          },
+          "tags_all": {
+            "owner": "jane.doe",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "application": "orders-api",
+            "department_number": "1001",
+            "environment": "dev",
+            "Name": "orders-api-default"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "node_role_arn": true,
+          "status": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "~> 6.0",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-1"
+          },
+          "default_tags": [
+            {
+              "tags": {
+                "references": [
+                  "local.tags"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "root_module": {
+      "module_calls": {
+        "request": {
+          "source": "git::https://github.com/sandisk-backstage-demo/terraform-modules.git//modules/request?ref=v0.1.0",
+          "module": {
+            "resources": []
+          }
+        }
+      }
+    }
+  },
+  "timestamp": "2025-01-15T10:00:00Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

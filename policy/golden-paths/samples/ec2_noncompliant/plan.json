@@ -1,0 +1,543 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.14.3",
+  "planned_values": {
+    "outputs": {
+      "instance_id": {
+        "sensitive": false
+      },
+      "private_ip": {
+        "sensitive": false
+      },
+      "ssm_command": {
+        "sensitive": false
+      }
+    },
+    "root_module": {
+      "child_modules": [
+        {
+          "address": "module.ec2",
+          "resources": [
+            {
+              "address": "module.ec2.aws_iam_role.this",
+              "mode": "managed",
+              "type": "aws_iam_role",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "build-agent-01-dev-ec2",
+                "path": "/sbd/",
+                "assume_role_policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}",
+                "force_detach_policies": false,
+                "max_session_duration": 3600,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "department_number": "1001",
+                  "application": "build-agents",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.ec2.aws_iam_role_policy_attachment.ssm_core",
+              "mode": "managed",
+              "type": "aws_iam_role_policy_attachment",
+              "name": "ssm_core",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "role": "build-agent-01-dev-ec2",
+                "policy_arn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+                "region": "us-east-1"
+              },
+              "sensitive_values": {}
+            },
+            {
+              "address": "module.ec2.aws_iam_instance_profile.this",
+              "mode": "managed",
+              "type": "aws_iam_instance_profile",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "build-agent-01-dev-ec2",
+                "path": "/sbd/",
+                "role": "build-agent-01-dev-ec2",
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "department_number": "1001",
+                  "application": "build-agents",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.ec2.aws_security_group.this",
+              "mode": "managed",
+              "type": "aws_security_group",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "build-agent-01-dev-ec2",
+                "vpc_id": "vpc-0abc1234def567890",
+                "revoke_rules_on_delete": false,
+                "description": "Governed EC2 build-agent-01-dev: no ingress (access through SSM), all egress",
+                "region": "us-east-1",
+                "tags": {
+                  "Name": "build-agent-01-dev-ec2"
+                },
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "department_number": "1001",
+                  "application": "build-agents",
+                  "environment": "dev",
+                  "Name": "build-agent-01-dev-ec2"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.ec2.aws_vpc_security_group_egress_rule.all",
+              "mode": "managed",
+              "type": "aws_vpc_security_group_egress_rule",
+              "name": "all",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "description": "All outbound traffic",
+                "ip_protocol": "-1",
+                "cidr_ipv4": "0.0.0.0/0",
+                "cidr_ipv6": null,
+                "from_port": null,
+                "to_port": null,
+                "region": "us-east-1",
+                "tags": null,
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "department_number": "1001",
+                  "application": "build-agents",
+                  "environment": "dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.ec2.aws_instance.this",
+              "mode": "managed",
+              "type": "aws_instance",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "ami": "ami-0fffffffffffffff0",
+                "instance_type": "t3.2xlarge",
+                "subnet_id": "subnet-0aaa1111bbbb2222c",
+                "associate_public_ip_address": true,
+                "iam_instance_profile": "build-agent-01-dev-ec2",
+                "metadata_options": [
+                  {
+                    "http_endpoint": "enabled",
+                    "http_tokens": "required"
+                  }
+                ],
+                "root_block_device": [
+                  {
+                    "volume_type": "gp3",
+                    "volume_size": 20,
+                    "encrypted": true,
+                    "delete_on_termination": true,
+                    "tags": {
+                      "Name": "build-agent-01-dev"
+                    }
+                  }
+                ],
+                "get_password_data": false,
+                "source_dest_check": true,
+                "user_data_replace_on_change": false,
+                "region": "us-east-1",
+                "tags": {
+                  "Name": "build-agent-01-dev"
+                },
+                "tags_all": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "department_number": "1001",
+                  "application": "build-agents",
+                  "environment": "dev",
+                  "Name": "build-agent-01-dev"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "tags_all": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "module.ec2.aws_iam_role.this",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "build-agent-01-dev-ec2",
+          "path": "/sbd/",
+          "assume_role_policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}",
+          "force_detach_policies": false,
+          "max_session_duration": 3600,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "department_number": "1001",
+            "application": "build-agents",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "unique_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.ec2"
+    },
+    {
+      "address": "module.ec2.aws_iam_role_policy_attachment.ssm_core",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "ssm_core",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "role": "build-agent-01-dev-ec2",
+          "policy_arn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+          "region": "us-east-1"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "module_address": "module.ec2"
+    },
+    {
+      "address": "module.ec2.aws_iam_instance_profile.this",
+      "mode": "managed",
+      "type": "aws_iam_instance_profile",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "build-agent-01-dev-ec2",
+          "path": "/sbd/",
+          "role": "build-agent-01-dev-ec2",
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "department_number": "1001",
+            "application": "build-agents",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.ec2"
+    },
+    {
+      "address": "module.ec2.aws_security_group.this",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "build-agent-01-dev-ec2",
+          "vpc_id": "vpc-0abc1234def567890",
+          "revoke_rules_on_delete": false,
+          "description": "Governed EC2 build-agent-01-dev: no ingress (access through SSM), all egress",
+          "region": "us-east-1",
+          "tags": {
+            "Name": "build-agent-01-dev-ec2"
+          },
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "department_number": "1001",
+            "application": "build-agents",
+            "environment": "dev",
+            "Name": "build-agent-01-dev-ec2"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "ingress": true,
+          "egress": true,
+          "owner_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.ec2"
+    },
+    {
+      "address": "module.ec2.aws_vpc_security_group_egress_rule.all",
+      "mode": "managed",
+      "type": "aws_vpc_security_group_egress_rule",
+      "name": "all",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "All outbound traffic",
+          "ip_protocol": "-1",
+          "cidr_ipv4": "0.0.0.0/0",
+          "cidr_ipv6": null,
+          "from_port": null,
+          "to_port": null,
+          "region": "us-east-1",
+          "tags": null,
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "department_number": "1001",
+            "application": "build-agents",
+            "environment": "dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "security_group_id": true,
+          "security_group_rule_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.ec2"
+    },
+    {
+      "address": "module.ec2.aws_instance.this",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "ami": "ami-0fffffffffffffff0",
+          "instance_type": "t3.2xlarge",
+          "subnet_id": "subnet-0aaa1111bbbb2222c",
+          "associate_public_ip_address": true,
+          "iam_instance_profile": "build-agent-01-dev-ec2",
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_tokens": "required"
+            }
+          ],
+          "root_block_device": [
+            {
+              "volume_type": "gp3",
+              "volume_size": 20,
+              "encrypted": true,
+              "delete_on_termination": true,
+              "tags": {
+                "Name": "build-agent-01-dev"
+              }
+            }
+          ],
+          "get_password_data": false,
+          "source_dest_check": true,
+          "user_data_replace_on_change": false,
+          "region": "us-east-1",
+          "tags": {
+            "Name": "build-agent-01-dev"
+          },
+          "tags_all": {
+            "owner": "amitvaja-prama",
+            "business_unit": "Flash",
+            "department_name": "Cloud-Infrastructure",
+            "department_number": "1001",
+            "application": "build-agents",
+            "environment": "dev",
+            "Name": "build-agent-01-dev"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "private_ip": true,
+          "vpc_security_group_ids": true,
+          "public_ip": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      },
+      "module_address": "module.ec2"
+    }
+  ],
+  "output_changes": {
+    "instance_id": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    },
+    "private_ip": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    },
+    "ssm_command": {
+      "actions": [
+        "create"
+      ],
+      "before": null,
+      "after_unknown": true
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "~> 6.75.0",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-1"
+          },
+          "default_tags": [
+            {
+              "tags": {
+                "constant_value": {
+                  "owner": "amitvaja-prama",
+                  "business_unit": "Flash",
+                  "department_name": "Cloud-Infrastructure",
+                  "department_number": "1001",
+                  "application": "build-agents",
+                  "environment": "dev"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "root_module": {
+      "module_calls": {
+        "ec2": {
+          "source": "git::https://github.com/sandisk-backstage-demo/terraform-modules.git//modules/ec2-governed?ref=v0.1.0",
+          "expressions": {
+            "name": {
+              "constant_value": "build-agent-01"
+            },
+            "environment": {
+              "constant_value": "dev"
+            },
+            "instance_type": {
+              "constant_value": "t3.2xlarge"
+            }
+          },
+          "module": {}
+        }
+      }
+    }
+  },
+  "relevant_attributes": [],
+  "timestamp": "2026-01-15T10:00:00Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

@@ -1,0 +1,76 @@
+{
+  "version": "0.2",
+  "currency": "USD",
+  "projects": [
+    {
+      "name": "requests/ecs-api/payment-api",
+      "metadata": {
+        "path": "requests/ecs-api/payment-api",
+        "type": "terraform_plan_json"
+      },
+      "breakdown": {
+        "resources": [
+          {
+            "name": "module.app.aws_ecs_service.this",
+            "monthlyCost": "18.02",
+            "costComponents": [
+              {
+                "name": "Per GB per hour (2 tasks x 0.5 GB)",
+                "monthlyCost": "3.24"
+              },
+              {
+                "name": "Per vCPU per hour (2 tasks x 0.25 vCPU)",
+                "monthlyCost": "14.78"
+              }
+            ]
+          },
+          {
+            "name": "module.app.aws_lb.this",
+            "monthlyCost": "16.43",
+            "costComponents": [
+              {
+                "name": "Application load balancer",
+                "monthlyCost": "16.43"
+              }
+            ]
+          },
+          {
+            "name": "module.app.aws_db_instance.this",
+            "monthlyCost": "13.98",
+            "costComponents": [
+              {
+                "name": "Database instance (on-demand, db.t4g.micro)",
+                "monthlyCost": "11.68"
+              },
+              {
+                "name": "Storage (general purpose SSD, gp3)",
+                "monthlyCost": "2.30"
+              }
+            ]
+          },
+          {
+            "name": "module.app.aws_db_instance.this (master user secret)",
+            "monthlyCost": "0.40",
+            "costComponents": [
+              {
+                "name": "Secret",
+                "monthlyCost": "0.40"
+              }
+            ]
+          }
+        ],
+        "totalHourlyCost": "0.0669",
+        "totalMonthlyCost": "48.83"
+      }
+    }
+  ],
+  "totalHourlyCost": "0.0669",
+  "totalMonthlyCost": "48.83",
+  "pastTotalMonthlyCost": "0",
+  "diffTotalMonthlyCost": "48.83",
+  "timeGenerated": "2026-01-15T10:00:00Z",
+  "summary": {
+    "totalDetectedResources": 4,
+    "totalSupportedResources": 4
+  }
+}
