@@ -11,7 +11,7 @@ ec2_test_plan(after_values) := {"resource_changes": [{
 }]}
 
 ec2_test_good := {
-	"instance_type": "t3.medium",
+	"instance_type": "t3a.medium",
 	"ami": ec2_test_ami,
 	"associate_public_ip_address": false,
 }
@@ -28,7 +28,7 @@ test_ec2_compliant_passes if {
 
 test_ec2_t3_2xlarge_denied if {
 	msgs := ec2_test_denies(object.union(ec2_test_good, {"instance_type": "t3.2xlarge"}))
-	"aws_instance.this: instance type \"t3.2xlarge\" is not approved. Allowed: t3.medium, t3.large" in msgs
+	"aws_instance.this: instance type \"t3.2xlarge\" is not approved. Allowed: t3a.medium, t3a.large" in msgs
 }
 
 test_ec2_unapproved_ami_denied if {

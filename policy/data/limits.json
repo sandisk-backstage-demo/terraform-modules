@@ -1,6 +1,6 @@
 {
   "approved_region": "us-east-1",
-  "approved_ec2_types": ["t3.medium", "t3.large"],
+  "approved_ec2_types": ["t3a.medium", "t3a.large"],
   "approved_rds_classes": ["db.t4g.micro", "db.t4g.small"],
   "approved_ecs_sizes": ["256/512", "512/1024"],
   "approved_eks_node_types": ["m6i.large", "m6i.xlarge"],

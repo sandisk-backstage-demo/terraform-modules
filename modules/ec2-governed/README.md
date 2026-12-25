@@ -11,7 +11,7 @@ module "ec2" {
   source        = "git::https://github.com/sandisk-backstage-demo/terraform-modules.git//modules/ec2-governed?ref=v0.1.0"
   name          = "build-agent-01"
   environment   = "dev"
-  instance_type = "t3.medium"
+  instance_type = "t3a.medium"
 }
 ```
 
@@ -23,7 +23,7 @@ Tags are not module inputs. The calling request sets the 6 required tags (`owner
 |---|---|---|
 | `name` | string | `^[a-z][a-z0-9-]{2,19}$` |
 | `environment` | string | `dev`, `staging`, `prod` |
-| `instance_type` | string | `t3.medium` (default), `t3.large`. Policy checks the same list again. |
+| `instance_type` | string | `t3a.medium` (default), `t3a.large`. Policy checks the same list again. |
 
 ## What it creates
 

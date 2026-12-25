@@ -17,7 +17,7 @@ policy/
 Every deny message has the form `<address>: <problem>. Allowed: <list>`, for example:
 
 ```
-module.request.aws_instance.app: instance type "t3.2xlarge" is not approved. Allowed: t3.medium, t3.large
+module.request.aws_instance.app: instance type "t3.2xlarge" is not approved. Allowed: t3a.medium, t3a.large
 ```
 
 ## Rules
@@ -62,7 +62,7 @@ Conftest loads data files at the data root, so keys are read as `data.<key>`.
 | Key | Value |
 |---|---|
 | `approved_region` | `us-east-1` |
-| `approved_ec2_types` | `t3.medium`, `t3.large` |
+| `approved_ec2_types` | `t3a.medium`, `t3a.large` |
 | `approved_rds_classes` | `db.t4g.micro`, `db.t4g.small` |
 | `approved_ecs_sizes` | `256/512`, `512/1024` (`cpu/memory`) |
 | `approved_eks_node_types` | `m6i.large`, `m6i.xlarge` |
@@ -105,7 +105,7 @@ conftest test policy/examples/cost-over-budget.json   -p policy/budget -d policy
 Expected output for the non-compliant plan:
 
 ```
-FAIL - policy/examples/plan-noncompliant.json - main - module.request.aws_instance.app: instance type "t3.2xlarge" is not approved. Allowed: t3.medium, t3.large
+FAIL - policy/examples/plan-noncompliant.json - main - module.request.aws_instance.app: instance type "t3.2xlarge" is not approved. Allowed: t3a.medium, t3a.large
 FAIL - policy/examples/plan-noncompliant.json - main - module.request.aws_instance.app: required tag "department_number" is missing. Allowed: owner, business_unit, department_name, application, department_number, environment
 19 tests, 17 passed, 0 warnings, 2 failures, 0 exceptions
 ```
