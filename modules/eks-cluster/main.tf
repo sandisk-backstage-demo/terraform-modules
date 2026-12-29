@@ -42,7 +42,7 @@ module "eks" {
   # Keep the creator (the CI apply role) as admin so the pipeline can manage the cluster.
   enable_cluster_creator_admin_permissions = true
 
-  access_entries = {
+  access_entries = merge({
     admin = {
       principal_arn = var.admin_principal_arn
       policy_associations = {
@@ -65,7 +65,21 @@ module "eks" {
         }
       }
     }
-  }
+    }, {
+    # People who open the cluster in the AWS console (Resources / Compute tabs).
+    # Read-only on every Kubernetes resource, cluster scope.
+    for i, arn in var.console_view_principal_arns : "console-view-${i}" => {
+      principal_arn = arn
+      policy_associations = {
+        view = {
+          policy_arn = "${local.policy_arn_prefix}/AmazonEKSAdminViewPolicy"
+          access_scope = {
+            type = "cluster"
+          }
+        }
+      }
+    }
+  })
 
   addons = {
     coredns = {}
