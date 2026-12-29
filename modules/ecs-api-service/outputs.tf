@@ -1,5 +1,5 @@
 output "service_url" {
-  description = "HTTPS URL of the service (internal DNS, wildcard certificate)."
+  description = "HTTPS URL of the service."
   value       = "https://${local.fqdn}"
 }
 

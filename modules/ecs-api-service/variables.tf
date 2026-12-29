@@ -56,3 +56,21 @@ variable "desired_count" {
     error_message = "desired_count must be 1 or 2."
   }
 }
+
+variable "internet_facing" {
+  description = "Demo exception: put the ALB in the public subnets and open 80/443 to 0.0.0.0/0. Resources are tagged exposure = public; the policy allows this only when public_web_exception is enabled."
+  type        = bool
+  default     = false
+}
+
+variable "certificate_arn" {
+  description = "ACM certificate for the HTTPS listener. Empty = the internal wildcard certificate from /sbd/acm/wildcard_cert_arn."
+  type        = string
+  default     = ""
+}
+
+variable "public_hostname" {
+  description = "Hostname the certificate is issued for (for example sandiskdemo.finomics.ai). Used for service_url."
+  type        = string
+  default     = ""
+}
