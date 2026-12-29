@@ -80,3 +80,14 @@ variable "public_access_cidrs" {
     error_message = "public_access_cidrs must be a non-empty list of valid CIDRs and must not contain 0.0.0.0/0."
   }
 }
+
+variable "console_view_principal_arns" {
+  description = "IAM role ARNs that get AmazonEKSAdminViewPolicy (read-only, cluster scope) so they can see nodes and workloads in the AWS console. For IAM Identity Center roles use the ARN without the path: arn:aws:iam::<account>:role/AWSReservedSSO_<permission-set>_<id>."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = alltrue([for a in var.console_view_principal_arns : can(regex("^arn:aws[a-z-]*:iam::[0-9]{12}:role/[^/]+$", a))])
+    error_message = "console_view_principal_arns must be IAM role ARNs without a path (strip aws-reserved/sso.amazonaws.com/ from SSO roles)."
+  }
+}
