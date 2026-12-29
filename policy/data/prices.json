@@ -1,0 +1,11 @@
+{
+  "monthly_prices": {
+    "hours_per_month": 730,
+    "ec2_hourly": { "t3a.medium": 0.0376, "t3a.large": 0.0752, "m6a.large": 0.0864, "m6a.xlarge": 0.1728 },
+    "rds_hourly": { "db.t4g.micro": 0.016, "db.t4g.small": 0.032 },
+    "fargate_vcpu_hourly": 0.04048,
+    "fargate_gb_hourly": 0.004445,
+    "eks_cluster_monthly": 73.0,
+    "alb_monthly": 16.43
+  }
+}
