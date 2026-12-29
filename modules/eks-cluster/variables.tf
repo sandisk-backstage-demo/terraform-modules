@@ -19,13 +19,13 @@ variable "environment" {
 }
 
 variable "node_instance_type" {
-  description = "Instance type of the managed node group. Approved: m6i.large, m6i.xlarge."
+  description = "Instance type of the managed node group. Approved: m6a.large, m6a.xlarge."
   type        = string
-  default     = "m6i.large"
+  default     = "m6a.large"
 
   validation {
-    condition     = contains(["m6i.large", "m6i.xlarge"], var.node_instance_type)
-    error_message = "node_instance_type must be one of m6i.large, m6i.xlarge."
+    condition     = contains(["m6a.large", "m6a.xlarge"], var.node_instance_type)
+    error_message = "node_instance_type must be one of m6a.large, m6a.xlarge."
   }
 }
 

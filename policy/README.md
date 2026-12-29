@@ -65,7 +65,7 @@ Conftest loads data files at the data root, so keys are read as `data.<key>`.
 | `approved_ec2_types` | `t3a.medium`, `t3a.large` |
 | `approved_rds_classes` | `db.t4g.micro`, `db.t4g.small` |
 | `approved_ecs_sizes` | `256/512`, `512/1024` (`cpu/memory`) |
-| `approved_eks_node_types` | `m6i.large`, `m6i.xlarge` |
+| `approved_eks_node_types` | `m6a.large`, `m6a.xlarge` |
 | `eks_min_nodes` / `eks_max_nodes` | `2` / `4` |
 | `denied_ingress_cidrs` | `0.0.0.0/0` |
 | `required_tags` | `owner`, `business_unit`, `department_name`, `application`, `department_number`, `environment` |
@@ -122,12 +122,12 @@ in `tags_all`. `cost.json` files are Infracost breakdowns at list price.
 | `ec2_noncompliant` | 3 denies: size `t3.2xlarge`, non-golden AMI, public IP |
 | `ec2_bad_tags` | 10 denies: `department_number` missing and `application` pattern, on each of the 5 taggable resources |
 | `ecs_noncompliant` | 6 denies: task `1024/2048`, `db.r6g.large`, public and unencrypted RDS, internet-facing ALB, ALB ingress from `0.0.0.0/0` |
-| `eks_noncompliant` | 4 denies: `m6i.4xlarge`, `min_size` 1, `max_size` 6, node SG rule ingress from `0.0.0.0/0` |
-| `eks_budget_denied` (4 x m6i.xlarge) | pass (approved type and count; only the budget check blocks it) |
-| `ec2_cost` ($31.97), `ecs_cost` ($48.83), `eks_cost` ($217.36, 2 x m6i.large), `eks_cost_3_large` ($289.04) | pass in dev |
-| `eks_cost_4_large` ($360.72), `eks_cost_2_xlarge` ($357.52) | deny in dev, pass in staging |
-| `eks_cost_3_xlarge` ($499.28) | deny in dev, pass in staging |
-| `eks_cost_over_budget` ($641.04, 4 x m6i.xlarge) | deny in dev and staging, pass in prod |
+| `eks_noncompliant` | 4 denies: `m6a.4xlarge`, `min_size` 1, `max_size` 6, node SG rule ingress from `0.0.0.0/0` |
+| `eks_budget_denied` (4 x m6a.xlarge) | pass (approved type and count; only the budget check blocks it) |
+| `ec2_cost` ($31.97), `ecs_cost` ($48.83), `eks_cost` ($203.34, 2 x m6a.large), `eks_cost_3_large` ($268.02) | pass in dev |
+| `eks_cost_4_large` ($332.69), `eks_cost_2_xlarge` ($329.49) | deny in dev, pass in staging |
+| `eks_cost_3_xlarge` ($457.23) | deny in dev, pass in staging |
+| `eks_cost_over_budget` ($584.98, 4 x m6a.xlarge) | deny in dev, pass in staging and prod |
 `golden_paths_test.rego` and `budget_golden_paths_test.rego` compare the full
 deny set of each sample, so a false positive fails the test too. Run all unit
 and golden-path tests together:
@@ -139,8 +139,8 @@ Or check one sample the way CI does:
 conftest test policy/golden-paths/samples/eks_noncompliant/plan.json -p policy/main -d policy/data -d policy/examples/policy-data.json --namespace main
 ```
 Budget note: with the dev limit of $300, an EKS request passes only with 2 or 3
-x `m6i.large` (about $217 and $289). 4 x `m6i.large` (about $361) or any
-`m6i.xlarge` choice in dev is denied by the budget check.
+x `m6a.large` (about $203 and $268). 4 x `m6a.large` (about $333) or any
+`m6a.xlarge` choice in dev is denied by the budget check.
 
 ## Run in CI
 

@@ -4,8 +4,8 @@ import rego.v1
 
 # Golden-path Infracost samples (samples/<case>/cost.json, loaded as
 # data.samples.<case>). Limits come from policy/data/limits.json.
-# EKS: one sample per form combination (m6i.large/m6i.xlarge x 2/3/4 nodes).
-# In dev ($300) only 2 or 3 x m6i.large passes; the aws-eks-cluster form says so.
+# EKS: one sample per form combination (m6a.large/m6a.xlarge x 2/3/4 nodes).
+# In dev ($300) only 2 or 3 x m6a.large passes; the aws-eks-cluster form says so.
 
 gp_cost_denies(cost, env) := msgs if {
 	msgs := deny with input as cost with data.request_environment as env
@@ -28,7 +28,7 @@ test_golden_path_eks_3_large_within_dev if {
 }
 
 test_golden_path_eks_4_large_over_dev if {
-	gp_cost_denies(data.samples.eks_cost_4_large, "dev") == {"Estimated monthly cost $360.72 is over the dev limit of $300"}
+	gp_cost_denies(data.samples.eks_cost_4_large, "dev") == {"Estimated monthly cost $332.69 is over the dev limit of $300"}
 }
 
 test_golden_path_eks_4_large_within_staging if {
@@ -36,11 +36,11 @@ test_golden_path_eks_4_large_within_staging if {
 }
 
 test_golden_path_eks_2_xlarge_over_dev if {
-	gp_cost_denies(data.samples.eks_cost_2_xlarge, "dev") == {"Estimated monthly cost $357.52 is over the dev limit of $300"}
+	gp_cost_denies(data.samples.eks_cost_2_xlarge, "dev") == {"Estimated monthly cost $329.49 is over the dev limit of $300"}
 }
 
 test_golden_path_eks_3_xlarge_over_dev if {
-	gp_cost_denies(data.samples.eks_cost_3_xlarge, "dev") == {"Estimated monthly cost $499.28 is over the dev limit of $300"}
+	gp_cost_denies(data.samples.eks_cost_3_xlarge, "dev") == {"Estimated monthly cost $457.23 is over the dev limit of $300"}
 }
 
 test_golden_path_eks_3_xlarge_within_staging if {
@@ -48,11 +48,12 @@ test_golden_path_eks_3_xlarge_within_staging if {
 }
 
 test_golden_path_eks_4_xlarge_over_dev if {
-	gp_cost_denies(data.samples.eks_cost_over_budget, "dev") == {"Estimated monthly cost $641.04 is over the dev limit of $300"}
+	gp_cost_denies(data.samples.eks_cost_over_budget, "dev") == {"Estimated monthly cost $584.98 is over the dev limit of $300"}
 }
 
-test_golden_path_eks_4_xlarge_over_staging if {
-	gp_cost_denies(data.samples.eks_cost_over_budget, "staging") == {"Estimated monthly cost $641.04 is over the staging limit of $600"}
+# With AMD m6a prices 4 x m6a.xlarge (about $585) fits the staging budget of $600.
+test_golden_path_eks_4_xlarge_within_staging if {
+	count(gp_cost_denies(data.samples.eks_cost_over_budget, "staging")) == 0
 }
 
 test_golden_path_eks_4_xlarge_within_prod if {

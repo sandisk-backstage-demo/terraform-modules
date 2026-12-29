@@ -261,7 +261,7 @@
                 "cluster_name": "orders-api",
                 "node_group_name": "orders-api-default",
                 "instance_types": [
-                  "m6i.large"
+                  "m6a.large"
                 ],
                 "capacity_type": "ON_DEMAND",
                 "subnet_ids": [
@@ -634,7 +634,7 @@
           "cluster_name": "orders-api",
           "node_group_name": "orders-api-default",
           "instance_types": [
-            "m6i.large"
+            "m6a.large"
           ],
           "capacity_type": "ON_DEMAND",
           "subnet_ids": [
