@@ -71,11 +71,11 @@ test_golden_path_eks_noncompliant_denied if {
 		"module.eks.module.eks.aws_security_group_rule.node[\"ingress_ssh_anywhere\"]: ingress from 0.0.0.0/0 on port 22 is not allowed. Allowed: any CIDR except 0.0.0.0/0",
 		sprintf("%s: max_size 6 is above the limit of 4 nodes. Allowed: 2 to 4 nodes", [gp_eks_ng]),
 		sprintf("%s: min_size 1 is below the minimum of 2 nodes. Allowed: 2 to 4 nodes", [gp_eks_ng]),
-		sprintf("%s: node instance type \"m6i.4xlarge\" is not approved. Allowed: m6i.large, m6i.xlarge", [gp_eks_ng]),
+		sprintf("%s: node instance type \"m6a.4xlarge\" is not approved. Allowed: m6a.large, m6a.xlarge", [gp_eks_ng]),
 	}
 }
 
-# Budget guardrail case (4 x m6i.xlarge): the plan policy allows it, only the
+# Budget guardrail case (4 x m6a.xlarge): the plan policy allows it, only the
 # budget check blocks it (see budget_golden_paths_test.rego).
 test_golden_path_eks_budget_denied_plan_passes_policy if {
 	count(gp_denies(data.samples.eks_budget_denied)) == 0

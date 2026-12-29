@@ -966,7 +966,7 @@
                         "ami_type": "AL2023_x86_64_STANDARD",
                         "capacity_type": "ON_DEMAND",
                         "instance_types": [
-                          "m6i.4xlarge"
+                          "m6a.4xlarge"
                         ],
                         "subnet_ids": [
                           "subnet-0aaa1111bbbb2222c",
@@ -2468,7 +2468,7 @@
           "ami_type": "AL2023_x86_64_STANDARD",
           "capacity_type": "ON_DEMAND",
           "instance_types": [
-            "m6i.4xlarge"
+            "m6a.4xlarge"
           ],
           "subnet_ids": [
             "subnet-0aaa1111bbbb2222c",
@@ -2700,7 +2700,7 @@
               "constant_value": "dev"
             },
             "node_instance_type": {
-              "constant_value": "m6i.4xlarge"
+              "constant_value": "m6a.4xlarge"
             },
             "node_count": {
               "constant_value": "6"

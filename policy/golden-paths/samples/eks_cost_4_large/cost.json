@@ -3,9 +3,9 @@
   "currency": "USD",
   "projects": [
     {
-      "name": "requests/eks/sandisk-demo-eks (4 x m6i.large)",
+      "name": "requests/eks/sandisk-demo-eks (4 x m6a.large)",
       "metadata": {
-        "path": "requests/eks/sandisk-demo-eks (4 x m6i.large)",
+        "path": "requests/eks/sandisk-demo-eks (4 x m6a.large)",
         "type": "terraform_plan_json"
       },
       "breakdown": {
@@ -22,11 +22,11 @@
           },
           {
             "name": "module.eks.module.eks.module.eks_managed_node_group[\"default\"].aws_eks_node_group.this[0]",
-            "monthlyCost": "286.72",
+            "monthlyCost": "258.69",
             "costComponents": [
               {
-                "name": "Instance usage (Linux/UNIX, on-demand, m6i.large)",
-                "monthlyCost": "280.32"
+                "name": "Instance usage (Linux/UNIX, on-demand, m6a.large)",
+                "monthlyCost": "252.29"
               },
               {
                 "name": "Storage (general purpose SSD, gp3, 20 GB per node)",
@@ -45,15 +45,15 @@
             ]
           }
         ],
-        "totalHourlyCost": "0.4941",
-        "totalMonthlyCost": "360.72"
+        "totalHourlyCost": "0.4557",
+        "totalMonthlyCost": "332.69"
       }
     }
   ],
-  "totalHourlyCost": "0.4941",
-  "totalMonthlyCost": "360.72",
+  "totalHourlyCost": "0.4557",
+  "totalMonthlyCost": "332.69",
   "pastTotalMonthlyCost": "0",
-  "diffTotalMonthlyCost": "360.72",
+  "diffTotalMonthlyCost": "332.69",
   "timeGenerated": "2026-01-15T10:00:00Z",
   "summary": {
     "totalDetectedResources": 3,

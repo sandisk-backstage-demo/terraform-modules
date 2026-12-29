@@ -29,7 +29,7 @@ provider default tags, so the module reads them with `data "aws_default_tags"` a
 |---|---|---|
 | `name` | string | `^[a-z][a-z0-9-]{2,19}$`; used as the cluster name |
 | `environment` | string | `dev`, `staging`, `prod` |
-| `node_instance_type` | string | `m6i.large` (default), `m6i.xlarge` |
+| `node_instance_type` | string | `m6a.large` (default), `m6a.xlarge` |
 | `node_count` | number | 2 to 4, default 2 |
 | `kubernetes_version` | string | default `1.37` (latest in EKS standard support) |
 | `admin_principal_arn` | string | IAM role or user ARN |
@@ -47,7 +47,7 @@ module "eks" {
   source              = "git::https://github.com/sandisk-backstage-demo/terraform-modules.git//modules/eks-cluster?ref=v0.1.0"
   name                = "sandisk-demo-eks"
   environment         = "dev"
-  node_instance_type  = "m6i.large"
+  node_instance_type  = "m6a.large"
   node_count          = 2
   kubernetes_version  = "1.37"
   admin_principal_arn = "arn:aws:iam::704019167181:role/sbd-eks-admin"
