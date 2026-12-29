@@ -76,8 +76,8 @@ variable "public_access_cidrs" {
   type        = list(string)
 
   validation {
-    condition     = length(var.public_access_cidrs) > 0 && alltrue([for c in var.public_access_cidrs : can(cidrhost(c, 0)) && c != "0.0.0.0/0"])
-    error_message = "public_access_cidrs must be a non-empty list of valid CIDRs and must not contain 0.0.0.0/0."
+    condition     = length(var.public_access_cidrs) > 0 && alltrue([for c in var.public_access_cidrs : can(cidrhost(c, 0)) && (c != "0.0.0.0/0" || var.allow_api_from_anywhere)])
+    error_message = "public_access_cidrs must be valid CIDRs; 0.0.0.0/0 needs allow_api_from_anywhere = true."
   }
 }
 
@@ -90,4 +90,10 @@ variable "console_view_principal_arns" {
     condition     = alltrue([for a in var.console_view_principal_arns : can(regex("^arn:aws[a-z-]*:iam::[0-9]{12}:role/", a))])
     error_message = "console_view_principal_arns must be IAM role ARNs."
   }
+}
+
+variable "allow_api_from_anywhere" {
+  description = "Demo exception: allow 0.0.0.0/0 in public_access_cidrs (the API still needs AWS IAM credentials and an access entry)."
+  type        = bool
+  default     = false
 }

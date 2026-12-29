@@ -17,8 +17,14 @@ locals {
   private_subnet_ids = split(",", data.aws_ssm_parameter.private_subnet_ids.insecure_value)
   zone_id            = data.aws_ssm_parameter.zone_id.insecure_value
   zone_name          = data.aws_ssm_parameter.zone_name.insecure_value
-  cert_arn           = data.aws_ssm_parameter.wildcard_cert_arn.insecure_value
-  fqdn               = "${var.name}.${local.zone_name}"
+  cert_arn           = var.certificate_arn != "" ? var.certificate_arn : data.aws_ssm_parameter.wildcard_cert_arn.insecure_value
+  fqdn               = var.public_hostname != "" ? var.public_hostname : "${var.name}.${local.zone_name}"
+
+  # Demo exception: an internet-facing ALB in the public subnets, open on 80/443.
+  # Tagged exposure = public so the policy exception applies to these resources only.
+  public_subnet_ids = split(",", data.aws_ssm_parameter.public_subnet_ids.insecure_value)
+  alb_ingress_cidr  = var.internet_facing ? "0.0.0.0/0" : local.vpc_cidr
+  exposure_tags     = var.internet_facing ? { exposure = "public" } : {}
 
   db_secret_arn = aws_db_instance.this.master_user_secret[0].secret_arn
 }
@@ -31,6 +37,10 @@ data "aws_region" "current" {}
 
 data "aws_ssm_parameter" "vpc_id" {
   name = "/sbd/network/vpc_id"
+}
+
+data "aws_ssm_parameter" "public_subnet_ids" {
+  name = "/sbd/network/public_subnet_ids"
 }
 
 data "aws_ssm_parameter" "vpc_cidr" {
@@ -84,20 +94,22 @@ resource "aws_security_group" "alb" {
 
 resource "aws_vpc_security_group_ingress_rule" "alb_https" {
   security_group_id = aws_security_group.alb.id
-  description       = "HTTPS from the VPC"
+  description       = var.internet_facing ? "HTTPS from the internet (demo)" : "HTTPS from the VPC"
   ip_protocol       = "tcp"
   from_port         = 443
   to_port           = 443
-  cidr_ipv4         = local.vpc_cidr
+  cidr_ipv4         = local.alb_ingress_cidr
+  tags              = local.exposure_tags
 }
 
 resource "aws_vpc_security_group_ingress_rule" "alb_http" {
   security_group_id = aws_security_group.alb.id
-  description       = "HTTP from the VPC (redirected to HTTPS)"
+  description       = var.internet_facing ? "HTTP from the internet, redirected to HTTPS (demo)" : "HTTP from the VPC (redirected to HTTPS)"
   ip_protocol       = "tcp"
   from_port         = 80
   to_port           = 80
-  cidr_ipv4         = local.vpc_cidr
+  cidr_ipv4         = local.alb_ingress_cidr
+  tags              = local.exposure_tags
 }
 
 resource "aws_vpc_security_group_egress_rule" "alb_to_service" {
@@ -316,10 +328,11 @@ resource "aws_ecs_service" "this" {
 
 resource "aws_lb" "this" {
   name               = local.full_name
-  internal           = true
+  internal           = !var.internet_facing
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb.id]
-  subnets            = local.private_subnet_ids
+  subnets            = var.internet_facing ? local.public_subnet_ids : local.private_subnet_ids
+  tags               = local.exposure_tags
 }
 
 resource "aws_lb_target_group" "this" {
